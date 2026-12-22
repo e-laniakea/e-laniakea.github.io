@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="480" viewBox="0 0 960 480" role="img">
+  <title>warp_tile_cache Zero-Conflict 2-Cycle Tile Fill and 4-Stage Bilinear Pipeline</title>
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#0f172a"/></marker>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#2563eb"/></marker>
+    <marker id="arr-teal" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#0d9488"/></marker>
+    <marker id="arr-amber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#d97706"/></marker>
+    <marker id="arr-rose" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#dc2626"/></marker>
+    <marker id="arr-violet" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#7c3aed"/></marker>
+    <marker id="arr-muted" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#475569"/></marker>
+  </defs>
+  <rect x="0.5" y="0.5" width="959" height="479" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="24" y="32" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="16" font-weight="700" fill="#0f172a" text-anchor="start">warp_tile_cache 无冲突 2 拍错峰填充与 warp_engine 4 级双线性流水</text>
+  <text x="24" y="51" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="12" font-weight="normal" fill="#475569" text-anchor="start">上：256-bit DDR3 突发拍如何 0 冲突写入 4 块 64-bit RAMB36    下：9 乘法 Q0.8 双线性 4 级流水与 MIG 回写重叠</text>
+  <line x1="20" y1="62" x2="940" y2="62" stroke="#e2e8f0" stroke-width="1.2"/>
+  <rect x="22" y="74" width="916" height="186" rx="8" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="38" y="96" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="12" font-weight="700" fill="#0d9488" text-anchor="start">1. DDR3 8 拍突发（每拍 1 行 16 px = 256 bit）错峰写入 4×RAMB36（每块 64b×512）</text>
+  <rect x="36" y="110" width="286" height="108" rx="7" fill="#fff" stroke="#2563eb" stroke-width="1.5"/>
+  <rect x="36" y="110" width="286" height="26" rx="6" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+  <text x="179" y="128" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="11" font-weight="700" fill="#2563eb" text-anchor="middle">拍 T（行 r=0 偶行到达）</text>
+  <text x="48" y="158" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="9.8" font-weight="normal" fill="#0f172a" text-anchor="start">• 左半 8px [255:128] → 写 ram_ee / ram_oe (addr=0)</text>
+  <text x="48" y="182" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="9.8" font-weight="normal" fill="#475569" text-anchor="start">• 右半 8px [127:0] → 暂存 tail_data</text>
+  <text x="179" y="206" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="9.5" font-weight="600" fill="#475569" text-anchor="middle">DDR 气泡存在时 tail_valid 照常排空</text>
+  <line x1="322" y1="164" x2="334" y2="164" stroke="#0f172a" stroke-width="1.5" marker-end="url(#arr)"/>
+  <rect x="336" y="110" width="286" height="108" rx="7" fill="#fff" stroke="#0d9488" stroke-width="1.5"/>
+  <rect x="336" y="110" width="286" height="26" rx="6" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+  <text x="479" y="128" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="11" font-weight="700" fill="#0d9488" text-anchor="middle">拍 T+1（行 r=1 奇行到达）</text>
+  <text x="348" y="158" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="9.8" font-weight="normal" fill="#0f172a" text-anchor="start">• 新行左半 → 写 ram_eo / ram_oo (奇行 Bank!)</text>
+  <text x="348" y="182" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="9.8" font-weight="normal" fill="#dc2626" text-anchor="start">• 上拍 tail_data → 写 ram_ee / ram_oe (addr=1)</text>
+  <text x="479" y="206" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="9.5" font-weight="600" fill="#15803d" text-anchor="middle">奇偶行 Bank 物理正交 → 同拍双写零冲突</text>
+  <line x1="622" y1="164" x2="634" y2="164" stroke="#0f172a" stroke-width="1.5" marker-end="url(#arr)"/>
+  <rect x="636" y="110" width="286" height="108" rx="7" fill="#fff" stroke="#7c3aed" stroke-width="1.5"/>
+  <rect x="636" y="110" width="286" height="26" rx="6" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+  <text x="779" y="128" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="11" font-weight="700" fill="#7c3aed" text-anchor="middle">拍 T+2（行 r=2 偶行到达）</text>
+  <text x="648" y="158" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="9.8" font-weight="normal" fill="#0f172a" text-anchor="start">• 新行左半 → 写 ram_ee / ram_oe (addr=2)</text>
+  <text x="648" y="182" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="9.8" font-weight="normal" fill="#dc2626" text-anchor="start">• 上拍 tail_data → 写 ram_eo / ram_oo (addr=1)</text>
+  <text x="779" y="206" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="9.5" font-weight="600" fill="#15803d" text-anchor="middle">奇偶行 Bank 物理正交 → 同拍双写零冲突</text>
+  <text x="480" y="244" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="10.5" font-weight="normal" fill="#475569" text-anchor="middle">8 拍读完后的第 9 拍 (tail_valid &amp;&amp; beats_rcvd==8) 写完最后半行并原子置位 tag_valid[active_slot]=1，同时触发 fill_done</text>
+  <rect x="22" y="274" width="916" height="190" rx="8" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="38" y="296" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="12" font-weight="700" fill="#2563eb" text-anchor="start">2. warp_engine.v 4 级 Q0.8 双线性流水与行末 pack_delay[2] 回写对齐</text>
+  <rect x="76" y="308" width="82" height="20" rx="10" fill="#2563eb" stroke="none" stroke-width="1.4"/>
+  <text x="117" y="322" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="10" font-weight="700" fill="#fff" text-anchor="middle">Stage 1</text>
+  <rect x="34" y="334" width="166" height="94" rx="7" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="117.0" y="357.9" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="11" font-weight="600" fill="#2563eb" text-anchor="middle">DDA 坐标与权重</text>
+  <text x="117.0" y="373.9" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="9.3" font-weight="normal" fill="#475569" text-anchor="middle">px_sx += a_q</text>
+  <text x="117.0" y="387.2" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="9.3" font-weight="normal" fill="#475569" text-anchor="middle">wx = px_sx[11:4]</text>
+  <text x="117.0" y="400.5" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="9.3" font-weight="normal" fill="#475569" text-anchor="middle">wy = px_sy[11:4]</text>
+  <text x="117.0" y="413.79999999999995" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="9.3" font-weight="normal" fill="#475569" text-anchor="middle">oob 越界判定</text>
+  <line x1="200" y1="381" x2="212" y2="381" stroke="#0f172a" stroke-width="1.5" marker-end="url(#arr)"/>
+  <rect x="256" y="308" width="82" height="20" rx="10" fill="#0d9488" stroke="none" stroke-width="1.4"/>
+  <text x="297" y="322" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="10" font-weight="700" fill="#fff" text-anchor="middle">Stage 2</text>
+  <rect x="214" y="334" width="166" height="94" rx="7" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.5"/>
+  <text x="297.0" y="364.55" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="11" font-weight="600" fill="#0d9488" text-anchor="middle">BRAM 数据对齐</text>
+  <text x="297.0" y="380.55" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="9.3" font-weight="normal" fill="#475569" text-anchor="middle">1拍后收 p00/p10</text>
+  <text x="297.0" y="393.85" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="9.3" font-weight="normal" fill="#475569" text-anchor="middle">p01/p11 (RGB888)</text>
+  <text x="297.0" y="407.15000000000003" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="9.3" font-weight="normal" fill="#475569" text-anchor="middle">s2_wx/wy 同步打拍</text>
+  <line x1="380" y1="381" x2="392" y2="381" stroke="#0f172a" stroke-width="1.5" marker-end="url(#arr)"/>
+  <rect x="436" y="308" width="82" height="20" rx="10" fill="#7c3aed" stroke="none" stroke-width="1.4"/>
+  <text x="477" y="322" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="10" font-weight="700" fill="#fff" text-anchor="middle">Stage 3</text>
+  <rect x="394" y="334" width="166" height="94" rx="7" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.5"/>
+  <text x="477.0" y="364.55" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="11" font-weight="600" fill="#7c3aed" text-anchor="middle">横向 6 路 LERP</text>
+  <text x="477.0" y="380.55" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="9.3" font-weight="normal" fill="#475569" text-anchor="middle">top=(tl&lt;&lt;&lt;8)+wx*(tr-tl)</text>
+  <text x="477.0" y="393.85" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="9.3" font-weight="normal" fill="#475569" text-anchor="middle">bot=(bl&lt;&lt;&lt;8)+wx*(br-bl)</text>
+  <text x="477.0" y="407.15000000000003" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="9.3" font-weight="normal" fill="#475569" text-anchor="middle">R/G/B 各 2 乘 = 6 乘</text>
+  <line x1="560" y1="381" x2="572" y2="381" stroke="#0f172a" stroke-width="1.5" marker-end="url(#arr)"/>
+  <rect x="616" y="308" width="82" height="20" rx="10" fill="#d97706" stroke="none" stroke-width="1.4"/>
+  <text x="657" y="322" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="10" font-weight="700" fill="#fff" text-anchor="middle">Stage 4</text>
+  <rect x="574" y="334" width="166" height="94" rx="7" fill="#fffbeb" stroke="#d97706" stroke-width="1.5"/>
+  <text x="657.0" y="364.55" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="11" font-weight="600" fill="#d97706" text-anchor="middle">纵向 3 路 + 钳位</text>
+  <text x="657.0" y="380.55" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="9.3" font-weight="normal" fill="#475569" text-anchor="middle">v=(top&lt;&lt;&lt;8)+wy*(bot-top)</text>
+  <text x="657.0" y="393.85" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="9.3" font-weight="normal" fill="#475569" text-anchor="middle">+32768 四舍五入 &gt;&gt;&gt;16</text>
+  <text x="657.0" y="407.15000000000003" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="9.3" font-weight="normal" fill="#475569" text-anchor="middle">oob?0:clamp8 → row_buf</text>
+  <line x1="740" y1="381" x2="752" y2="381" stroke="#0f172a" stroke-width="1.5" marker-end="url(#arr)"/>
+  <rect x="796" y="308" width="82" height="20" rx="10" fill="#15803d" stroke="none" stroke-width="1.4"/>
+  <text x="837" y="322" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="10" font-weight="700" fill="#fff" text-anchor="middle">打包回写</text>
+  <rect x="754" y="334" width="166" height="94" rx="7" fill="#f0fdf4" stroke="#15803d" stroke-width="1.5"/>
+  <text x="837.0" y="364.55" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="11" font-weight="600" fill="#15803d" text-anchor="middle">pack_delay[2]</text>
+  <text x="837.0" y="380.55" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="9.3" font-weight="normal" fill="#475569" text-anchor="middle">lx==cnt 延迟 3 拍</text>
+  <text x="837.0" y="393.85" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="9.3" font-weight="normal" fill="#475569" text-anchor="middle">锁存 256b 1/2 拍</text>
+  <text x="837.0" y="407.15000000000003" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="9.3" font-weight="normal" fill="#475569" text-anchor="middle">与下换行流水重叠</text>
+  <text x="480" y="449" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="10.5" font-weight="normal" fill="#475569" text-anchor="middle">整套 RGB 三通道双线性仅需 6 + 3 = 9 次乘法；行末 start_store 经 3 拍 pack_delay 后 row_buf 恰好集齐 16 像素且未被下一行覆盖</text>
+</svg>
