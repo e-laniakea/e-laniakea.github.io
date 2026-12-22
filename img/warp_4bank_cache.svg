@@ -1,0 +1,136 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="390" viewBox="0 0 960 390" role="img">
+  <title>4-Bank Parity BRAM for Single-Cycle 2x2 Bilinear Fetch</title>
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#0f172a"/></marker>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#2563eb"/></marker>
+    <marker id="arr-teal" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#0d9488"/></marker>
+    <marker id="arr-amber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#d97706"/></marker>
+    <marker id="arr-rose" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#dc2626"/></marker>
+    <marker id="arr-violet" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#7c3aed"/></marker>
+    <marker id="arr-muted" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#475569"/></marker>
+  </defs>
+  <rect x="0.5" y="0.5" width="959" height="389" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="24" y="32" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="16" font-weight="700" fill="#0f172a" text-anchor="start">64-Tile 2D 纹理缓存与 4-Bank 奇偶 BRAM 单拍并发读取原理</text>
+  <text x="24" y="51" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="12" font-weight="normal" fill="#475569" text-anchor="start">将源图像素按 (y[0], x[0]) 奇偶拆分存入 EE/OE/EO/OO 四个独立 BRAM，任意 2×2 双线性邻域 1 拍全部读出</text>
+  <line x1="20" y1="62" x2="940" y2="62" stroke="#e2e8f0" stroke-width="1.2"/>
+  <rect x="22" y="76" width="370" height="294" rx="8" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="40" y="100" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="12.5" font-weight="600" fill="#0f172a" text-anchor="start">源图局部像素奇偶 Bank 映射 (y[0], x[0])</text>
+  <text x="89.0" y="120" font-family="'Consolas', 'JetBrains Mono', 'Courier New', monospace" font-size="10.5" font-weight="normal" fill="#475569" text-anchor="middle">x=0</text>
+  <text x="131.0" y="120" font-family="'Consolas', 'JetBrains Mono', 'Courier New', monospace" font-size="10.5" font-weight="normal" fill="#475569" text-anchor="middle">x=1</text>
+  <text x="173.0" y="120" font-family="'Consolas', 'JetBrains Mono', 'Courier New', monospace" font-size="10.5" font-weight="normal" fill="#475569" text-anchor="middle">x=2</text>
+  <text x="215.0" y="120" font-family="'Consolas', 'JetBrains Mono', 'Courier New', monospace" font-size="10.5" font-weight="normal" fill="#475569" text-anchor="middle">x=3</text>
+  <text x="257.0" y="120" font-family="'Consolas', 'JetBrains Mono', 'Courier New', monospace" font-size="10.5" font-weight="normal" fill="#475569" text-anchor="middle">x=4</text>
+  <text x="299.0" y="120" font-family="'Consolas', 'JetBrains Mono', 'Courier New', monospace" font-size="10.5" font-weight="normal" fill="#475569" text-anchor="middle">x=5</text>
+  <text x="50" y="153.0" font-family="'Consolas', 'JetBrains Mono', 'Courier New', monospace" font-size="10.5" font-weight="normal" fill="#475569" text-anchor="middle">y=0</text>
+  <rect x="70" y="130" width="38" height="38" rx="4" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.2"/>
+  <text x="89.0" y="153.0" font-family="'Consolas', 'JetBrains Mono', 'Courier New', monospace" font-size="11" font-weight="700" fill="#2563eb" text-anchor="middle">EE</text>
+  <rect x="112" y="130" width="38" height="38" rx="4" fill="#f0fdfa" stroke="#5eead4" stroke-width="1.2"/>
+  <text x="131.0" y="153.0" font-family="'Consolas', 'JetBrains Mono', 'Courier New', monospace" font-size="11" font-weight="700" fill="#0d9488" text-anchor="middle">OE</text>
+  <rect x="154" y="130" width="38" height="38" rx="4" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.2"/>
+  <text x="173.0" y="153.0" font-family="'Consolas', 'JetBrains Mono', 'Courier New', monospace" font-size="11" font-weight="700" fill="#2563eb" text-anchor="middle">EE</text>
+  <rect x="196" y="130" width="38" height="38" rx="4" fill="#f0fdfa" stroke="#5eead4" stroke-width="1.2"/>
+  <text x="215.0" y="153.0" font-family="'Consolas', 'JetBrains Mono', 'Courier New', monospace" font-size="11" font-weight="700" fill="#0d9488" text-anchor="middle">OE</text>
+  <rect x="238" y="130" width="38" height="38" rx="4" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.2"/>
+  <text x="257.0" y="153.0" font-family="'Consolas', 'JetBrains Mono', 'Courier New', monospace" font-size="11" font-weight="700" fill="#2563eb" text-anchor="middle">EE</text>
+  <rect x="280" y="130" width="38" height="38" rx="4" fill="#f0fdfa" stroke="#5eead4" stroke-width="1.2"/>
+  <text x="299.0" y="153.0" font-family="'Consolas', 'JetBrains Mono', 'Courier New', monospace" font-size="11" font-weight="700" fill="#0d9488" text-anchor="middle">OE</text>
+  <text x="50" y="195.0" font-family="'Consolas', 'JetBrains Mono', 'Courier New', monospace" font-size="10.5" font-weight="normal" fill="#475569" text-anchor="middle">y=1</text>
+  <rect x="70" y="172" width="38" height="38" rx="4" fill="#fffbeb" stroke="#fcd34d" stroke-width="1.2"/>
+  <text x="89.0" y="195.0" font-family="'Consolas', 'JetBrains Mono', 'Courier New', monospace" font-size="11" font-weight="700" fill="#d97706" text-anchor="middle">EO</text>
+  <rect x="112" y="172" width="38" height="38" rx="4" fill="#f5f3ff" stroke="#c4b5fd" stroke-width="1.2"/>
+  <text x="131.0" y="195.0" font-family="'Consolas', 'JetBrains Mono', 'Courier New', monospace" font-size="11" font-weight="700" fill="#7c3aed" text-anchor="middle">OO</text>
+  <rect x="154" y="172" width="38" height="38" rx="4" fill="#fffbeb" stroke="#fcd34d" stroke-width="1.2"/>
+  <text x="173.0" y="195.0" font-family="'Consolas', 'JetBrains Mono', 'Courier New', monospace" font-size="11" font-weight="700" fill="#d97706" text-anchor="middle">EO</text>
+  <rect x="196" y="172" width="38" height="38" rx="4" fill="#f5f3ff" stroke="#c4b5fd" stroke-width="1.2"/>
+  <text x="215.0" y="195.0" font-family="'Consolas', 'JetBrains Mono', 'Courier New', monospace" font-size="11" font-weight="700" fill="#7c3aed" text-anchor="middle">OO</text>
+  <rect x="238" y="172" width="38" height="38" rx="4" fill="#fffbeb" stroke="#fcd34d" stroke-width="1.2"/>
+  <text x="257.0" y="195.0" font-family="'Consolas', 'JetBrains Mono', 'Courier New', monospace" font-size="11" font-weight="700" fill="#d97706" text-anchor="middle">EO</text>
+  <rect x="280" y="172" width="38" height="38" rx="4" fill="#f5f3ff" stroke="#c4b5fd" stroke-width="1.2"/>
+  <text x="299.0" y="195.0" font-family="'Consolas', 'JetBrains Mono', 'Courier New', monospace" font-size="11" font-weight="700" fill="#7c3aed" text-anchor="middle">OO</text>
+  <text x="50" y="237.0" font-family="'Consolas', 'JetBrains Mono', 'Courier New', monospace" font-size="10.5" font-weight="normal" fill="#475569" text-anchor="middle">y=2</text>
+  <rect x="70" y="214" width="38" height="38" rx="4" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.2"/>
+  <text x="89.0" y="237.0" font-family="'Consolas', 'JetBrains Mono', 'Courier New', monospace" font-size="11" font-weight="700" fill="#2563eb" text-anchor="middle">EE</text>
+  <rect x="112" y="214" width="38" height="38" rx="4" fill="#f0fdfa" stroke="#5eead4" stroke-width="1.2"/>
+  <text x="131.0" y="237.0" font-family="'Consolas', 'JetBrains Mono', 'Courier New', monospace" font-size="11" font-weight="700" fill="#0d9488" text-anchor="middle">OE</text>
+  <rect x="154" y="214" width="38" height="38" rx="4" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.2"/>
+  <text x="173.0" y="237.0" font-family="'Consolas', 'JetBrains Mono', 'Courier New', monospace" font-size="11" font-weight="700" fill="#2563eb" text-anchor="middle">EE</text>
+  <rect x="196" y="214" width="38" height="38" rx="4" fill="#f0fdfa" stroke="#5eead4" stroke-width="1.2"/>
+  <text x="215.0" y="237.0" font-family="'Consolas', 'JetBrains Mono', 'Courier New', monospace" font-size="11" font-weight="700" fill="#0d9488" text-anchor="middle">OE</text>
+  <rect x="238" y="214" width="38" height="38" rx="4" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.2"/>
+  <text x="257.0" y="237.0" font-family="'Consolas', 'JetBrains Mono', 'Courier New', monospace" font-size="11" font-weight="700" fill="#2563eb" text-anchor="middle">EE</text>
+  <rect x="280" y="214" width="38" height="38" rx="4" fill="#f0fdfa" stroke="#5eead4" stroke-width="1.2"/>
+  <text x="299.0" y="237.0" font-family="'Consolas', 'JetBrains Mono', 'Courier New', monospace" font-size="11" font-weight="700" fill="#0d9488" text-anchor="middle">OE</text>
+  <text x="50" y="279.0" font-family="'Consolas', 'JetBrains Mono', 'Courier New', monospace" font-size="10.5" font-weight="normal" fill="#475569" text-anchor="middle">y=3</text>
+  <rect x="70" y="256" width="38" height="38" rx="4" fill="#fffbeb" stroke="#fcd34d" stroke-width="1.2"/>
+  <text x="89.0" y="279.0" font-family="'Consolas', 'JetBrains Mono', 'Courier New', monospace" font-size="11" font-weight="700" fill="#d97706" text-anchor="middle">EO</text>
+  <rect x="112" y="256" width="38" height="38" rx="4" fill="#f5f3ff" stroke="#c4b5fd" stroke-width="1.2"/>
+  <text x="131.0" y="279.0" font-family="'Consolas', 'JetBrains Mono', 'Courier New', monospace" font-size="11" font-weight="700" fill="#7c3aed" text-anchor="middle">OO</text>
+  <rect x="154" y="256" width="38" height="38" rx="4" fill="#fffbeb" stroke="#fcd34d" stroke-width="1.2"/>
+  <text x="173.0" y="279.0" font-family="'Consolas', 'JetBrains Mono', 'Courier New', monospace" font-size="11" font-weight="700" fill="#d97706" text-anchor="middle">EO</text>
+  <rect x="196" y="256" width="38" height="38" rx="4" fill="#f5f3ff" stroke="#c4b5fd" stroke-width="1.2"/>
+  <text x="215.0" y="279.0" font-family="'Consolas', 'JetBrains Mono', 'Courier New', monospace" font-size="11" font-weight="700" fill="#7c3aed" text-anchor="middle">OO</text>
+  <rect x="238" y="256" width="38" height="38" rx="4" fill="#fffbeb" stroke="#fcd34d" stroke-width="1.2"/>
+  <text x="257.0" y="279.0" font-family="'Consolas', 'JetBrains Mono', 'Courier New', monospace" font-size="11" font-weight="700" fill="#d97706" text-anchor="middle">EO</text>
+  <rect x="280" y="256" width="38" height="38" rx="4" fill="#f5f3ff" stroke="#c4b5fd" stroke-width="1.2"/>
+  <text x="299.0" y="279.0" font-family="'Consolas', 'JetBrains Mono', 'Courier New', monospace" font-size="11" font-weight="700" fill="#7c3aed" text-anchor="middle">OO</text>
+  <text x="50" y="321.0" font-family="'Consolas', 'JetBrains Mono', 'Courier New', monospace" font-size="10.5" font-weight="normal" fill="#475569" text-anchor="middle">y=4</text>
+  <rect x="70" y="298" width="38" height="38" rx="4" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.2"/>
+  <text x="89.0" y="321.0" font-family="'Consolas', 'JetBrains Mono', 'Courier New', monospace" font-size="11" font-weight="700" fill="#2563eb" text-anchor="middle">EE</text>
+  <rect x="112" y="298" width="38" height="38" rx="4" fill="#f0fdfa" stroke="#5eead4" stroke-width="1.2"/>
+  <text x="131.0" y="321.0" font-family="'Consolas', 'JetBrains Mono', 'Courier New', monospace" font-size="11" font-weight="700" fill="#0d9488" text-anchor="middle">OE</text>
+  <rect x="154" y="298" width="38" height="38" rx="4" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.2"/>
+  <text x="173.0" y="321.0" font-family="'Consolas', 'JetBrains Mono', 'Courier New', monospace" font-size="11" font-weight="700" fill="#2563eb" text-anchor="middle">EE</text>
+  <rect x="196" y="298" width="38" height="38" rx="4" fill="#f0fdfa" stroke="#5eead4" stroke-width="1.2"/>
+  <text x="215.0" y="321.0" font-family="'Consolas', 'JetBrains Mono', 'Courier New', monospace" font-size="11" font-weight="700" fill="#0d9488" text-anchor="middle">OE</text>
+  <rect x="238" y="298" width="38" height="38" rx="4" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.2"/>
+  <text x="257.0" y="321.0" font-family="'Consolas', 'JetBrains Mono', 'Courier New', monospace" font-size="11" font-weight="700" fill="#2563eb" text-anchor="middle">EE</text>
+  <rect x="280" y="298" width="38" height="38" rx="4" fill="#f0fdfa" stroke="#5eead4" stroke-width="1.2"/>
+  <text x="299.0" y="321.0" font-family="'Consolas', 'JetBrains Mono', 'Courier New', monospace" font-size="11" font-weight="700" fill="#0d9488" text-anchor="middle">OE</text>
+  <rect x="67" y="127" width="86" height="86" rx="5" fill="none" stroke="#dc2626" stroke-width="2.4"/>
+  <rect x="193" y="211" width="86" height="86" rx="5" fill="none" stroke="#0f172a" stroke-width="2.4" stroke-dasharray="5,3"/>
+  <rect x="52" y="344" width="14" height="10" rx="2" fill="none" stroke="#dc2626" stroke-width="2.2"/>
+  <text x="72" y="353" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="10" font-weight="600" fill="#dc2626" text-anchor="start">窗口 A (0,0): 命中 EE/OE/EO/OO</text>
+  <rect x="226" y="344" width="14" height="10" rx="2" fill="none" stroke="#0f172a" stroke-width="2.2" stroke-dasharray="3,2"/>
+  <text x="246" y="353" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="10" font-weight="600" fill="#0f172a" text-anchor="start">窗口 B (3,2): 仍命中 4 个不同 Bank</text>
+  <rect x="410" y="76" width="528" height="294" rx="8" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="428" y="100" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="12.5" font-weight="600" fill="#0f172a" text-anchor="start">warp_tile_cache 单拍并发架构 (64 槽 × 16×8 Tile = 128×64 窗口)</text>
+  <rect x="428" y="118" width="148" height="72" rx="7" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.5"/>
+  <text x="502.0" y="144.0" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="12" font-weight="600" fill="#0f172a" text-anchor="middle">地址与 Tag 命中</text>
+  <text x="502.0" y="160.0" font-family="'Consolas', 'JetBrains Mono', 'Courier New', monospace" font-size="10" font-weight="normal" fill="#475569" text-anchor="middle">slot = {ty[2:0], tx[2:0]}</text>
+  <text x="502.0" y="174.0" font-family="'Consolas', 'JetBrains Mono', 'Courier New', monospace" font-size="10" font-weight="normal" fill="#475569" text-anchor="middle">tag  = {ty[6:3], tx[6:3]}</text>
+  <rect x="428" y="212" width="148" height="66" rx="7" fill="#fef2f2" stroke="#fca5a5" stroke-width="1.5"/>
+  <text x="502.0" y="235.0" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="12" font-weight="600" fill="#dc2626" text-anchor="middle">Miss 处理</text>
+  <text x="502.0" y="251.0" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="10" font-weight="normal" fill="#475569" text-anchor="middle">触发 DDR3 8拍突发</text>
+  <text x="502.0" y="265.0" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="10" font-weight="normal" fill="#475569" text-anchor="middle">填充 16×8 Tile (256b)</text>
+  <line x1="502" y1="190" x2="502" y2="210" stroke="#dc2626" stroke-width="1.6" marker-end="url(#arr-rose)"/>
+  <text x="510" y="204" font-family="'Consolas', 'JetBrains Mono', 'Courier New', monospace" font-size="10" font-weight="normal" fill="#dc2626" text-anchor="start">miss</text>
+  <rect x="612" y="114" width="132" height="46" rx="7" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.5"/>
+  <text x="678.0" y="134.0" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="11.5" font-weight="600" fill="#2563eb" text-anchor="middle">BRAM EE</text>
+  <text x="678.0" y="150.0" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="9.5" font-weight="normal" fill="#475569" text-anchor="middle">2048×16b (偶y,偶x)</text>
+  <line x1="576" y1="154" x2="610" y2="137" stroke="#475569" stroke-width="1.2" marker-end="url(#arr-muted)"/>
+  <line x1="744" y1="137" x2="776" y2="224" stroke="#2563eb" stroke-width="1.4" marker-end="url(#arr)"/>
+  <rect x="612" y="170" width="132" height="46" rx="7" fill="#f0fdfa" stroke="#5eead4" stroke-width="1.5"/>
+  <text x="678.0" y="190.0" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="11.5" font-weight="600" fill="#0d9488" text-anchor="middle">BRAM OE</text>
+  <text x="678.0" y="206.0" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="9.5" font-weight="normal" fill="#475569" text-anchor="middle">2048×16b (偶y,奇x)</text>
+  <line x1="576" y1="154" x2="610" y2="193" stroke="#475569" stroke-width="1.2" marker-end="url(#arr-muted)"/>
+  <line x1="744" y1="193" x2="776" y2="224" stroke="#0d9488" stroke-width="1.4" marker-end="url(#arr)"/>
+  <rect x="612" y="226" width="132" height="46" rx="7" fill="#fffbeb" stroke="#fcd34d" stroke-width="1.5"/>
+  <text x="678.0" y="246.0" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="11.5" font-weight="600" fill="#d97706" text-anchor="middle">BRAM EO</text>
+  <text x="678.0" y="262.0" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="9.5" font-weight="normal" fill="#475569" text-anchor="middle">2048×16b (奇y,偶x)</text>
+  <line x1="576" y1="154" x2="610" y2="249" stroke="#475569" stroke-width="1.2" marker-end="url(#arr-muted)"/>
+  <line x1="744" y1="249" x2="776" y2="224" stroke="#d97706" stroke-width="1.4" marker-end="url(#arr)"/>
+  <rect x="612" y="282" width="132" height="46" rx="7" fill="#f5f3ff" stroke="#c4b5fd" stroke-width="1.5"/>
+  <text x="678.0" y="302.0" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="11.5" font-weight="600" fill="#7c3aed" text-anchor="middle">BRAM OO</text>
+  <text x="678.0" y="318.0" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="9.5" font-weight="normal" fill="#475569" text-anchor="middle">2048×16b (奇y,奇x)</text>
+  <line x1="576" y1="154" x2="610" y2="305" stroke="#475569" stroke-width="1.2" marker-end="url(#arr-muted)"/>
+  <line x1="744" y1="305" x2="776" y2="224" stroke="#7c3aed" stroke-width="1.4" marker-end="url(#arr)"/>
+  <rect x="778" y="144" width="142" height="156" rx="7" fill="#f0fdf4" stroke="#86efac" stroke-width="1.5"/>
+  <text x="849.0" y="184.0" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="12" font-weight="600" fill="#15803d" text-anchor="middle">奇偶重排 Mux</text>
+  <text x="849.0" y="200.0" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="10" font-weight="normal" fill="#475569" text-anchor="middle">按 (x0[0], y0[0])</text>
+  <text x="849.0" y="214.0" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="10" font-weight="normal" fill="#475569" text-anchor="middle">映射至 Q11/Q21</text>
+  <text x="849.0" y="228.0" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="10" font-weight="normal" fill="#475569" text-anchor="middle">Q12/Q22 + RGB888</text>
+  <text x="849.0" y="242.0" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="10" font-weight="normal" fill="#475569" text-anchor="middle">────────</text>
+  <text x="849.0" y="256.0" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="10" font-weight="normal" fill="#475569" text-anchor="middle">送入 4 级双线性流水</text>
+  <text x="849.0" y="270.0" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="10" font-weight="normal" fill="#475569" text-anchor="middle">(1 clk / 4 px)</text>
+  <text x="674" y="355" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="11" font-weight="normal" fill="#475569" text-anchor="middle">实测结论：任意起点 (x0, y0) 的 2×2 邻域必落入 4 个互异 Bank，彻底消除端口冲突</text>
+</svg>

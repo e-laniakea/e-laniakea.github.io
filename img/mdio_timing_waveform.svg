@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="420" viewBox="0 0 960 420" role="img">
+  <title>IEEE 802.3 Clause 22 MDIO Read and Write Timing Waveform</title>
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#0f172a"/></marker>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#2563eb"/></marker>
+    <marker id="arr-teal" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#0d9488"/></marker>
+    <marker id="arr-amber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#d97706"/></marker>
+    <marker id="arr-rose" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#dc2626"/></marker>
+    <marker id="arr-violet" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#7c3aed"/></marker>
+    <marker id="arr-muted" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#475569"/></marker>
+  </defs>
+  <rect x="0.5" y="0.5" width="959" height="419" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="24" y="32" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="16" font-weight="700" fill="#0f172a" text-anchor="start">IEEE 802.3 Clause 22 MDIO 读/写帧时序与 TA 总线交接</text>
+  <text x="24" y="51" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="12" font-weight="normal" fill="#475569" text-anchor="start">蓝框：MAC/FPGA 驱动（mdio_en=1）   灰虚线：高阻释放（Z）   绿框：PHY 芯片驱动（mdio_en=0）</text>
+  <line x1="20" y1="62" x2="940" y2="62" stroke="#e2e8f0" stroke-width="1.2"/>
+  <rect x="640" y="18" width="14" height="14" rx="3" fill="#eff6ff" stroke="#2563eb" stroke-width="1.4"/>
+  <text x="660" y="30" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="11.5" font-weight="normal" fill="#2563eb" text-anchor="start">主机驱动</text>
+  <rect x="735" y="18" width="14" height="14" rx="3" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.4" stroke-dasharray="3,2"/>
+  <text x="755" y="30" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="11.5" font-weight="normal" fill="#475569" text-anchor="start">高阻态 Z</text>
+  <rect x="830" y="18" width="14" height="14" rx="3" fill="#f0fdf4" stroke="#15803d" stroke-width="1.4"/>
+  <text x="850" y="30" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="11.5" font-weight="normal" fill="#15803d" text-anchor="start">PHY 驱动</text>
+  <text x="28" y="90" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="13" font-weight="700" fill="#0f172a" text-anchor="start">1. Clause 22 写操作（OP = 2'b01，向 YT8531 寄存器写入配置）</text>
+  <text x="30" y="128" font-family="'Consolas', 'JetBrains Mono', 'Courier New', monospace" font-size="12" font-weight="700" fill="#0f172a" text-anchor="start">MDC</text>
+  <path d="M 86 134 L 98.5 134 L 98.5 116 L 111 116 L 111 134 L 123.5 134 L 123.5 116 L 136 116 L 136 134 L 148.5 134 L 148.5 116 L 161 116 L 161 134 L 173.5 134 L 173.5 116 L 186 116 L 186 134 L 198.5 134 L 198.5 116 L 211 116 L 211 134 L 223.5 134 L 223.5 116 L 236 116 L 236 134 L 248.5 134 L 248.5 116 L 261 116 L 261 134 L 273.5 134 L 273.5 116 L 286 116 L 286 134 L 298.5 134 L 298.5 116 L 311 116 L 311 134 L 323.5 134 L 323.5 116 L 336 116 L 336 134 L 348.5 134 L 348.5 116 L 361 116 L 361 134 L 373.5 134 L 373.5 116 L 386 116 L 386 134 L 398.5 134 L 398.5 116 L 411 116 L 411 134 L 423.5 134 L 423.5 116 L 436 116 L 436 134 L 448.5 134 L 448.5 116 L 461 116 L 461 134 L 473.5 134 L 473.5 116 L 486 116 L 486 134 L 498.5 134 L 498.5 116 L 511 116 L 511 134 L 523.5 134 L 523.5 116 L 536 116 L 536 134 L 548.5 134 L 548.5 116 L 561 116 L 561 134 L 573.5 134 L 573.5 116 L 586 116 L 586 134 L 598.5 134 L 598.5 116 L 611 116 L 611 134 L 623.5 134 L 623.5 116 L 636 116 L 636 134 L 648.5 134 L 648.5 116 L 661 116 L 661 134 L 673.5 134 L 673.5 116 L 686 116 L 686 134 L 698.5 134 L 698.5 116 L 711 116 L 711 134 L 723.5 134 L 723.5 116 L 736 116 L 736 134 L 748.5 134 L 748.5 116 L 761 116 L 761 134 L 773.5 134 L 773.5 116 L 786 116 L 786 134 L 798.5 134 L 798.5 116 L 811 116 L 811 134 L 823.5 134 L 823.5 116 L 836 116 L 836 134 L 848.5 134 L 848.5 116 L 861 116 L 861 134 L 873.5 134 L 873.5 116 L 886 116 L 886 134 L 898.5 134 L 898.5 116 L 911 116 L 911 134 L 923.5 134 L 923.5 116 L 936 116 L 936 134" fill="none" stroke="#475569" stroke-width="1.3"/>
+  <text x="30" y="170" font-family="'Consolas', 'JetBrains Mono', 'Courier New', monospace" font-size="12" font-weight="700" fill="#0f172a" text-anchor="start">MDIO</text>
+  <text x="30" y="206" font-family="'Consolas', 'JetBrains Mono', 'Courier New', monospace" font-size="11" font-weight="normal" fill="#475569" text-anchor="start">mdio_en</text>
+  <rect x="87" y="148" width="108" height="36" rx="4" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="141.0" y="162" font-family="'Consolas', 'JetBrains Mono', 'Courier New', monospace" font-size="10.5" font-weight="700" fill="#2563eb" text-anchor="middle">Preamble</text>
+  <text x="141.0" y="177" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="10" font-weight="normal" fill="#0f172a" text-anchor="middle">32×'1'</text>
+  <rect x="197" y="148" width="60" height="36" rx="4" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="227.0" y="162" font-family="'Consolas', 'JetBrains Mono', 'Courier New', monospace" font-size="10.5" font-weight="700" fill="#2563eb" text-anchor="middle">ST</text>
+  <text x="227.0" y="177" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="10" font-weight="normal" fill="#0f172a" text-anchor="middle">01</text>
+  <rect x="259" y="148" width="70" height="36" rx="4" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="294.0" y="162" font-family="'Consolas', 'JetBrains Mono', 'Courier New', monospace" font-size="10.5" font-weight="700" fill="#2563eb" text-anchor="middle">OP</text>
+  <text x="294.0" y="177" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="10" font-weight="normal" fill="#0f172a" text-anchor="middle">01(写)</text>
+  <rect x="331" y="148" width="116" height="36" rx="4" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="389.0" y="162" font-family="'Consolas', 'JetBrains Mono', 'Courier New', monospace" font-size="10.5" font-weight="700" fill="#2563eb" text-anchor="middle">PHYAD</text>
+  <text x="389.0" y="177" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="10" font-weight="normal" fill="#0f172a" text-anchor="middle">5 bit</text>
+  <rect x="449" y="148" width="116" height="36" rx="4" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="507.0" y="162" font-family="'Consolas', 'JetBrains Mono', 'Courier New', monospace" font-size="10.5" font-weight="700" fill="#2563eb" text-anchor="middle">REGAD</text>
+  <text x="507.0" y="177" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="10" font-weight="normal" fill="#0f172a" text-anchor="middle">5 bit</text>
+  <rect x="567" y="148" width="50" height="36" rx="4" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="592.0" y="162" font-family="'Consolas', 'JetBrains Mono', 'Courier New', monospace" font-size="10.5" font-weight="700" fill="#2563eb" text-anchor="middle">TA0</text>
+  <text x="592.0" y="177" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="10" font-weight="normal" fill="#0f172a" text-anchor="middle">1</text>
+  <rect x="619" y="148" width="56" height="36" rx="4" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="647.0" y="162" font-family="'Consolas', 'JetBrains Mono', 'Courier New', monospace" font-size="10.5" font-weight="700" fill="#2563eb" text-anchor="middle">TA1</text>
+  <text x="647.0" y="177" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="10" font-weight="normal" fill="#0f172a" text-anchor="middle">0</text>
+  <rect x="677" y="148" width="204" height="36" rx="4" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="779.0" y="162" font-family="'Consolas', 'JetBrains Mono', 'Courier New', monospace" font-size="10.5" font-weight="700" fill="#2563eb" text-anchor="middle">DATA [15:0]</text>
+  <text x="779.0" y="177" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="10" font-weight="normal" fill="#0f172a" text-anchor="middle">主机写入 16 bit</text>
+  <rect x="883" y="148" width="52" height="36" rx="4" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="4,3"/>
+  <text x="909.0" y="162" font-family="'Consolas', 'JetBrains Mono', 'Courier New', monospace" font-size="10.5" font-weight="700" fill="#475569" text-anchor="middle">IDLE</text>
+  <text x="909.0" y="177" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="10" font-weight="normal" fill="#0f172a" text-anchor="middle">Z</text>
+  <path d="M 86 196 L 196 196 L 196 196 L 258 196 L 258 196 L 330 196 L 330 196 L 448 196 L 448 196 L 566 196 L 566 196 L 618 196 L 618 196 L 676 196 L 676 196 L 882 196 L 882 212 L 936 212" fill="none" stroke="#d97706" stroke-width="2.0"/>
+  <text x="940" y="200" font-family="'Consolas', 'JetBrains Mono', 'Courier New', monospace" font-size="9.5" font-weight="normal" fill="#d97706" text-anchor="start">1</text>
+  <text x="940" y="215" font-family="'Consolas', 'JetBrains Mono', 'Courier New', monospace" font-size="9.5" font-weight="normal" fill="#d97706" text-anchor="start">0</text>
+  <text x="621" y="234" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="10.5" font-weight="600" fill="#2563eb" text-anchor="middle">写操作全程由主机主导，TA 固定发 2'b10，主机在 MDC 下降沿更新数据、PHY 在上升沿采样</text>
+  <line x1="24" y1="242" x2="936" y2="242" stroke="#e2e8f0" stroke-width="1.2" stroke-dasharray="5,4"/>
+  <text x="28" y="266" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="13" font-weight="700" fill="#0f172a" text-anchor="start">2. Clause 22 读操作（OP = 2'b10，读取 PHY 链路与速率状态寄存器）</text>
+  <text x="30" y="304" font-family="'Consolas', 'JetBrains Mono', 'Courier New', monospace" font-size="12" font-weight="700" fill="#0f172a" text-anchor="start">MDC</text>
+  <path d="M 86 310 L 98.5 310 L 98.5 292 L 111 292 L 111 310 L 123.5 310 L 123.5 292 L 136 292 L 136 310 L 148.5 310 L 148.5 292 L 161 292 L 161 310 L 173.5 310 L 173.5 292 L 186 292 L 186 310 L 198.5 310 L 198.5 292 L 211 292 L 211 310 L 223.5 310 L 223.5 292 L 236 292 L 236 310 L 248.5 310 L 248.5 292 L 261 292 L 261 310 L 273.5 310 L 273.5 292 L 286 292 L 286 310 L 298.5 310 L 298.5 292 L 311 292 L 311 310 L 323.5 310 L 323.5 292 L 336 292 L 336 310 L 348.5 310 L 348.5 292 L 361 292 L 361 310 L 373.5 310 L 373.5 292 L 386 292 L 386 310 L 398.5 310 L 398.5 292 L 411 292 L 411 310 L 423.5 310 L 423.5 292 L 436 292 L 436 310 L 448.5 310 L 448.5 292 L 461 292 L 461 310 L 473.5 310 L 473.5 292 L 486 292 L 486 310 L 498.5 310 L 498.5 292 L 511 292 L 511 310 L 523.5 310 L 523.5 292 L 536 292 L 536 310 L 548.5 310 L 548.5 292 L 561 292 L 561 310 L 573.5 310 L 573.5 292 L 586 292 L 586 310 L 598.5 310 L 598.5 292 L 611 292 L 611 310 L 623.5 310 L 623.5 292 L 636 292 L 636 310 L 648.5 310 L 648.5 292 L 661 292 L 661 310 L 673.5 310 L 673.5 292 L 686 292 L 686 310 L 698.5 310 L 698.5 292 L 711 292 L 711 310 L 723.5 310 L 723.5 292 L 736 292 L 736 310 L 748.5 310 L 748.5 292 L 761 292 L 761 310 L 773.5 310 L 773.5 292 L 786 292 L 786 310 L 798.5 310 L 798.5 292 L 811 292 L 811 310 L 823.5 310 L 823.5 292 L 836 292 L 836 310 L 848.5 310 L 848.5 292 L 861 292 L 861 310 L 873.5 310 L 873.5 292 L 886 292 L 886 310 L 898.5 310 L 898.5 292 L 911 292 L 911 310 L 923.5 310 L 923.5 292 L 936 292 L 936 310" fill="none" stroke="#475569" stroke-width="1.3"/>
+  <text x="30" y="346" font-family="'Consolas', 'JetBrains Mono', 'Courier New', monospace" font-size="12" font-weight="700" fill="#0f172a" text-anchor="start">MDIO</text>
+  <text x="30" y="382" font-family="'Consolas', 'JetBrains Mono', 'Courier New', monospace" font-size="11" font-weight="normal" fill="#475569" text-anchor="start">mdio_en</text>
+  <rect x="87" y="324" width="108" height="36" rx="4" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="141.0" y="338" font-family="'Consolas', 'JetBrains Mono', 'Courier New', monospace" font-size="10.5" font-weight="700" fill="#2563eb" text-anchor="middle">Preamble</text>
+  <text x="141.0" y="353" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="10" font-weight="normal" fill="#0f172a" text-anchor="middle">32×'1'</text>
+  <rect x="197" y="324" width="60" height="36" rx="4" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="227.0" y="338" font-family="'Consolas', 'JetBrains Mono', 'Courier New', monospace" font-size="10.5" font-weight="700" fill="#2563eb" text-anchor="middle">ST</text>
+  <text x="227.0" y="353" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="10" font-weight="normal" fill="#0f172a" text-anchor="middle">01</text>
+  <rect x="259" y="324" width="70" height="36" rx="4" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="294.0" y="338" font-family="'Consolas', 'JetBrains Mono', 'Courier New', monospace" font-size="10.5" font-weight="700" fill="#2563eb" text-anchor="middle">OP</text>
+  <text x="294.0" y="353" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="10" font-weight="normal" fill="#0f172a" text-anchor="middle">10(读)</text>
+  <rect x="331" y="324" width="116" height="36" rx="4" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="389.0" y="338" font-family="'Consolas', 'JetBrains Mono', 'Courier New', monospace" font-size="10.5" font-weight="700" fill="#2563eb" text-anchor="middle">PHYAD</text>
+  <text x="389.0" y="353" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="10" font-weight="normal" fill="#0f172a" text-anchor="middle">5 bit</text>
+  <rect x="449" y="324" width="116" height="36" rx="4" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="507.0" y="338" font-family="'Consolas', 'JetBrains Mono', 'Courier New', monospace" font-size="10.5" font-weight="700" fill="#2563eb" text-anchor="middle">REGAD</text>
+  <text x="507.0" y="353" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="10" font-weight="normal" fill="#0f172a" text-anchor="middle">5 bit</text>
+  <rect x="567" y="324" width="50" height="36" rx="4" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="4,3"/>
+  <text x="592.0" y="338" font-family="'Consolas', 'JetBrains Mono', 'Courier New', monospace" font-size="10.5" font-weight="700" fill="#475569" text-anchor="middle">TA0</text>
+  <text x="592.0" y="353" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="10" font-weight="normal" fill="#0f172a" text-anchor="middle">Z</text>
+  <rect x="619" y="324" width="56" height="36" rx="4" fill="#f0fdf4" stroke="#15803d" stroke-width="1.5"/>
+  <text x="647.0" y="338" font-family="'Consolas', 'JetBrains Mono', 'Courier New', monospace" font-size="10.5" font-weight="700" fill="#15803d" text-anchor="middle">TA1</text>
+  <text x="647.0" y="353" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="10" font-weight="normal" fill="#0f172a" text-anchor="middle">0(ACK)</text>
+  <rect x="677" y="324" width="204" height="36" rx="4" fill="#f0fdf4" stroke="#15803d" stroke-width="1.5"/>
+  <text x="779.0" y="338" font-family="'Consolas', 'JetBrains Mono', 'Courier New', monospace" font-size="10.5" font-weight="700" fill="#15803d" text-anchor="middle">DATA [15:0]</text>
+  <text x="779.0" y="353" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="10" font-weight="normal" fill="#0f172a" text-anchor="middle">PHY 输出 16 bit</text>
+  <rect x="883" y="324" width="52" height="36" rx="4" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="4,3"/>
+  <text x="909.0" y="338" font-family="'Consolas', 'JetBrains Mono', 'Courier New', monospace" font-size="10.5" font-weight="700" fill="#475569" text-anchor="middle">IDLE</text>
+  <text x="909.0" y="353" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="10" font-weight="normal" fill="#0f172a" text-anchor="middle">Z</text>
+  <path d="M 86 372 L 196 372 L 196 372 L 258 372 L 258 372 L 330 372 L 330 372 L 448 372 L 448 372 L 566 372 L 566 388 L 618 388 L 618 388 L 676 388 L 676 388 L 882 388 L 882 388 L 936 388" fill="none" stroke="#d97706" stroke-width="2.0"/>
+  <text x="940" y="376" font-family="'Consolas', 'JetBrains Mono', 'Courier New', monospace" font-size="9.5" font-weight="normal" fill="#d97706" text-anchor="start">1</text>
+  <text x="940" y="391" font-family="'Consolas', 'JetBrains Mono', 'Courier New', monospace" font-size="9.5" font-weight="normal" fill="#d97706" text-anchor="start">0</text>
+  <text x="621" y="410" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="10.5" font-weight="600" fill="#15803d" text-anchor="middle">TA 第1拍主机释放(Z)，第2拍 PHY 拉低为 0 作为应答(ACK)，随后连续输出 16 位数据</text>
+</svg>

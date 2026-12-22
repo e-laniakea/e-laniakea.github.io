@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="380" viewBox="0 0 960 380" role="img">
+  <title>ARP Handshake Sequence and 6-State One-Hot FSM</title>
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#0f172a"/></marker>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#2563eb"/></marker>
+    <marker id="arr-teal" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#0d9488"/></marker>
+    <marker id="arr-amber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#d97706"/></marker>
+    <marker id="arr-rose" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#dc2626"/></marker>
+    <marker id="arr-violet" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#7c3aed"/></marker>
+    <marker id="arr-muted" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#475569"/></marker>
+  </defs>
+  <rect x="0.5" y="0.5" width="959" height="379" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="24" y="32" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="16" font-weight="700" fill="#0f172a" text-anchor="start">ARP 请求/应答交互流程与 FPGA 6 状态机字节计数流转</text>
+  <text x="24" y="51" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="12" font-weight="normal" fill="#475569" text-anchor="start">左：PC 与开发板二层地址解析过程    右：arp_rx / arp_tx 共用的 6 状态独热码状态机</text>
+  <line x1="20" y1="62" x2="940" y2="62" stroke="#e2e8f0" stroke-width="1.2"/>
+  <rect x="22" y="76" width="408" height="286" rx="8" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1"/>
+  <rect x="50" y="96" width="130" height="44" rx="7" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.5"/>
+  <text x="115.0" y="114.75" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="12" font-weight="600" fill="#0f172a" text-anchor="middle">PC 主机</text>
+  <text x="115.0" y="130.75" font-family="'Consolas', 'JetBrains Mono', 'Courier New', monospace" font-size="10.5" font-weight="normal" fill="#475569" text-anchor="middle">192.168.1.102</text>
+  <rect x="268" y="96" width="136" height="44" rx="7" fill="#f0fdfa" stroke="#5eead4" stroke-width="1.5"/>
+  <text x="336.0" y="114.75" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="12" font-weight="600" fill="#0f172a" text-anchor="middle">FPGA 开发板</text>
+  <text x="336.0" y="130.75" font-family="'Consolas', 'JetBrains Mono', 'Courier New', monospace" font-size="10.5" font-weight="normal" fill="#475569" text-anchor="middle">192.168.1.10</text>
+  <line x1="115" y1="140" x2="115" y2="344" stroke="#93c5fd" stroke-width="2" stroke-dasharray="5,4"/>
+  <line x1="336" y1="140" x2="336" y2="344" stroke="#5eead4" stroke-width="2" stroke-dasharray="5,4"/>
+  <line x1="115" y1="180" x2="332" y2="180" stroke="#2563eb" stroke-width="2" marker-end="url(#arr-blue)"/>
+  <text x="224" y="170" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="10.5" font-weight="700" fill="#2563eb" text-anchor="middle">① ARP Request (广播 FF:FF:FF:FF:FF:FF)</text>
+  <text x="224" y="195" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="10" font-weight="normal" fill="#475569" text-anchor="middle">OPER=1, 询问 192.168.1.10 的 MAC</text>
+  <rect x="264" y="210" width="144" height="40" rx="5" fill="#fffbeb" stroke="#fcd34d" stroke-width="1.2"/>
+  <text x="336" y="227" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="10" font-weight="600" fill="#d97706" text-anchor="middle">arp_rx 校验 Target IP</text>
+  <text x="336" y="242" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="9.5" font-weight="normal" fill="#475569" text-anchor="middle">锁存 src_mac / src_ip</text>
+  <line x1="336" y1="276" x2="119" y2="276" stroke="#0d9488" stroke-width="2" marker-end="url(#arr-teal)"/>
+  <text x="224" y="267" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="10.5" font-weight="700" fill="#0d9488" text-anchor="middle">② ARP Reply (单播至 PC MAC)</text>
+  <text x="224" y="291" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="10" font-weight="normal" fill="#475569" text-anchor="middle">OPER=2, 回传 00:11:22:33:44:55</text>
+  <line x1="336" y1="326" x2="119" y2="326" stroke="#7c3aed" stroke-width="1.8" stroke-dasharray="4,2" marker-end="url(#arr-violet)"/>
+  <text x="224" y="318" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="10.5" font-weight="600" fill="#7c3aed" text-anchor="middle">③ PC 写入 ARP 缓存 → 正常 UDP/IP 通信</text>
+  <rect x="448" y="76" width="490" height="286" rx="8" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="468" y="102" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="12" font-weight="700" fill="#0f172a" text-anchor="start">arp_rx / arp_tx 六状态独热码 FSM (6'b00_0001 .. 6'b10_0000)</text>
+  <rect x="472" y="126" width="128" height="56" rx="7" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.5"/>
+  <text x="536.0" y="151.0" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="12" font-weight="600" fill="#0f172a" text-anchor="middle">IDLE</text>
+  <text x="536.0" y="167.0" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="10" font-weight="normal" fill="#475569" text-anchor="middle">等待 dv / tx_en</text>
+  <rect x="626" y="126" width="128" height="56" rx="7" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.5"/>
+  <text x="690.0" y="151.0" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="12" font-weight="600" fill="#0f172a" text-anchor="middle">PREAMBLE</text>
+  <text x="690.0" y="167.0" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="10" font-weight="normal" fill="#475569" text-anchor="middle">7 B (0x55)</text>
+  <rect x="780" y="126" width="128" height="56" rx="7" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.5"/>
+  <text x="844.0" y="151.0" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="12" font-weight="600" fill="#0f172a" text-anchor="middle">SFD</text>
+  <text x="844.0" y="167.0" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="10" font-weight="normal" fill="#475569" text-anchor="middle">1 B (0xD5)</text>
+  <rect x="780" y="232" width="128" height="56" rx="7" fill="#f5f3ff" stroke="#c4b5fd" stroke-width="1.5"/>
+  <text x="844.0" y="257.0" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="12" font-weight="600" fill="#0f172a" text-anchor="middle">ETH_HEAD</text>
+  <text x="844.0" y="273.0" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="10" font-weight="normal" fill="#475569" text-anchor="middle">14 B MAC+Type</text>
+  <rect x="626" y="232" width="128" height="56" rx="7" fill="#f0fdfa" stroke="#5eead4" stroke-width="1.5"/>
+  <text x="690.0" y="257.0" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="12" font-weight="600" fill="#0f172a" text-anchor="middle">ARP_DATA</text>
+  <text x="690.0" y="273.0" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="10" font-weight="normal" fill="#475569" text-anchor="middle">28B + 18B Pad</text>
+  <rect x="472" y="232" width="128" height="56" rx="7" fill="#fef2f2" stroke="#fca5a5" stroke-width="1.5"/>
+  <text x="536.0" y="257.0" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="12" font-weight="600" fill="#0f172a" text-anchor="middle">FCS</text>
+  <text x="536.0" y="273.0" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="10" font-weight="normal" fill="#475569" text-anchor="middle">4 B CRC32</text>
+  <line x1="600" y1="154" x2="624" y2="154" stroke="#0f172a" stroke-width="1.6" marker-end="url(#arr)"/>
+  <line x1="754" y1="154" x2="778" y2="154" stroke="#0f172a" stroke-width="1.6" marker-end="url(#arr)"/>
+  <line x1="844.0" y1="182" x2="844.0" y2="230" stroke="#0f172a" stroke-width="1.6" marker-end="url(#arr)"/>
+  <line x1="780" y1="260" x2="756" y2="260" stroke="#0f172a" stroke-width="1.6" marker-end="url(#arr)"/>
+  <line x1="626" y1="260" x2="602" y2="260" stroke="#0f172a" stroke-width="1.6" marker-end="url(#arr)"/>
+  <line x1="536.0" y1="232" x2="536.0" y2="184" stroke="#dc2626" stroke-width="1.6" marker-end="url(#arr-rose)"/>
+  <text x="544" y="212" font-family="'Consolas', 'JetBrains Mono', 'Courier New', monospace" font-size="10" font-weight="600" fill="#dc2626" text-anchor="start">done + crc_clr</text>
+  <rect x="468" y="308" width="450" height="40" rx="6" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.1"/>
+  <text x="482" y="325" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="10.5" font-weight="700" fill="#2563eb" text-anchor="start">百兆/千兆升级点（RealTime_zoom_ov5640）:</text>
+  <text x="482" y="341" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="10.5" font-weight="normal" fill="#0f172a" text-anchor="start">引入 byte_ce 门控：1000M 每拍推进 1 字节，100M 每 2 拍推进 1 字节，复用同一套 FSM</text>
+</svg>

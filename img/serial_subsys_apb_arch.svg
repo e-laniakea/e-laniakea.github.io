@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="480" viewBox="0 0 960 480" role="img">
+  <title>UART_SPI_I2C_IP APB3 Subsystem and DO-254 Safe FSM SEU Hardening</title>
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#0f172a"/></marker>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#2563eb"/></marker>
+    <marker id="arr-teal" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#0d9488"/></marker>
+    <marker id="arr-amber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#d97706"/></marker>
+    <marker id="arr-rose" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#dc2626"/></marker>
+    <marker id="arr-violet" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#7c3aed"/></marker>
+    <marker id="arr-muted" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#475569"/></marker>
+  </defs>
+  <rect x="0.5" y="0.5" width="959" height="479" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="24" y="32" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="16" font-weight="700" fill="#0f172a" text-anchor="start">UART_SPI_I2C_IP 统一 APB3 架构与 SERIAL_SAFE_FSM 抗 SEU 加固</text>
+  <text x="24" y="51" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="12" font-weight="normal" fill="#475569" text-anchor="start">上：5 槽位零等待 APB3 子系统（复用统一寄存器组与 FWFT FIFO）    下：汉明距离-2 独热码单拍故障自恢复机制</text>
+  <line x1="20" y1="62" x2="940" y2="62" stroke="#e2e8f0" stroke-width="1.2"/>
+  <rect x="22" y="74" width="916" height="232" rx="8" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="38" y="96" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="12" font-weight="700" fill="#0f172a" text-anchor="start">1. serial_subsys_apb 统一零等待 APB3 架构（7 组综合均 0 BRAM / 0 DSP / 0 Latch）</text>
+  <rect x="38" y="114" width="156" height="178" rx="7" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="116.0" y="166.25" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="11.5" font-weight="600" fill="#2563eb" text-anchor="middle">AMBA APB3 主接口</text>
+  <text x="116.0" y="182.25" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="9.5" font-weight="normal" fill="#475569" text-anchor="middle">paddr[11:0] · pwdata</text>
+  <text x="116.0" y="195.75" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="9.5" font-weight="normal" fill="#475569" text-anchor="middle">prdata · pslverr</text>
+  <text x="116.0" y="209.25" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="9.5" font-weight="normal" fill="#475569" text-anchor="middle">────────</text>
+  <text x="116.0" y="222.75" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="9.5" font-weight="normal" fill="#475569" text-anchor="middle">paddr[11:8] 槽位译码</text>
+  <text x="116.0" y="236.25" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="9.5" font-weight="normal" fill="#475569" text-anchor="middle">≥ 0x500 返回 pslverr=1</text>
+  <text x="116.0" y="249.75" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="9.5" font-weight="normal" fill="#475569" text-anchor="middle">共享单复位桥 rst_sync</text>
+  <line x1="194" y1="226" x2="855" y2="226" stroke="#2563eb" stroke-width="2.0"/>
+  <rect x="224" y="114" width="134" height="96" rx="7" fill="#f0fdfa" stroke="#5eead4" stroke-width="1.5"/>
+  <text x="291.0" y="138.85" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="10.5" font-weight="600" fill="#0d9488" text-anchor="middle">0x000 · uart_apb</text>
+  <text x="291.0" y="154.85" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="9.2" font-weight="normal" fill="#475569" text-anchor="middle">ID: 0x5541_0200</text>
+  <text x="291.0" y="168.04999999999998" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="9.2" font-weight="normal" fill="#475569" text-anchor="middle">Bresenham 小数分频</text>
+  <text x="291.0" y="181.25" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="9.2" font-weight="normal" fill="#475569" text-anchor="middle">16×三取二抗毛刺</text>
+  <text x="291.0" y="194.45" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="9.2" font-weight="normal" fill="#475569" text-anchor="middle">435 LUT · 177MHz</text>
+  <line x1="291" y1="226" x2="291" y2="212" stroke="#2563eb" stroke-width="1.6" marker-end="url(#arr-blue)"/>
+  <rect x="365" y="114" width="134" height="96" rx="7" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.5"/>
+  <text x="432.0" y="138.85" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="10.5" font-weight="600" fill="#2563eb" text-anchor="middle">0x100 · spi_master</text>
+  <text x="432.0" y="154.85" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="9.2" font-weight="normal" fill="#475569" text-anchor="middle">ID: 0x5350_0200</text>
+  <text x="432.0" y="168.04999999999998" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="9.2" font-weight="normal" fill="#475569" text-anchor="middle">4模式 · 8/32b · 8CS</text>
+  <text x="432.0" y="181.25" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="9.2" font-weight="normal" fill="#475569" text-anchor="middle">零间隙突发+cs_hold</text>
+  <text x="432.0" y="194.45" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="9.2" font-weight="normal" fill="#475569" text-anchor="middle">393 LUT · 165MHz</text>
+  <line x1="432" y1="226" x2="432" y2="212" stroke="#2563eb" stroke-width="1.6" marker-end="url(#arr-blue)"/>
+  <rect x="506" y="114" width="134" height="96" rx="7" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.5"/>
+  <text x="573.0" y="138.85" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="10.5" font-weight="600" fill="#2563eb" text-anchor="middle">0x200 · spi_slave</text>
+  <text x="573.0" y="154.85" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="9.2" font-weight="normal" fill="#475569" text-anchor="middle">ID: 0x5353_0200</text>
+  <text x="573.0" y="168.04999999999998" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="9.2" font-weight="normal" fill="#475569" text-anchor="middle">下降沿进入 · 32b</text>
+  <text x="573.0" y="181.25" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="9.2" font-weight="normal" fill="#475569" text-anchor="middle">CFG2 下溢填充字</text>
+  <text x="573.0" y="194.45" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="9.2" font-weight="normal" fill="#475569" text-anchor="middle">284 LUT · 184MHz</text>
+  <line x1="573" y1="226" x2="573" y2="212" stroke="#2563eb" stroke-width="1.6" marker-end="url(#arr-blue)"/>
+  <rect x="647" y="114" width="134" height="96" rx="7" fill="#f5f3ff" stroke="#c4b5fd" stroke-width="1.5"/>
+  <text x="714.0" y="138.85" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="10.5" font-weight="600" fill="#7c3aed" text-anchor="middle">0x300 · i2c_master</text>
+  <text x="714.0" y="154.85" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="9.2" font-weight="normal" fill="#475569" text-anchor="middle">ID: 0x4932_0200</text>
+  <text x="714.0" y="168.04999999999998" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="9.2" font-weight="normal" fill="#475569" text-anchor="middle">非对称半周期定时</text>
+  <text x="714.0" y="181.25" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="9.2" font-weight="normal" fill="#475569" text-anchor="middle">全场景仲裁+9脉冲清</text>
+  <text x="714.0" y="194.45" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="9.2" font-weight="normal" fill="#475569" text-anchor="middle">887 LUT · 142MHz</text>
+  <line x1="714" y1="226" x2="714" y2="212" stroke="#2563eb" stroke-width="1.6" marker-end="url(#arr-blue)"/>
+  <rect x="788" y="114" width="134" height="96" rx="7" fill="#f5f3ff" stroke="#c4b5fd" stroke-width="1.5"/>
+  <text x="855.0" y="138.85" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="10.5" font-weight="600" fill="#7c3aed" text-anchor="middle">0x400 · i2c_slave</text>
+  <text x="855.0" y="154.85" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="9.2" font-weight="normal" fill="#475569" text-anchor="middle">ID: 0x4953_0200</text>
+  <text x="855.0" y="168.04999999999998" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="9.2" font-weight="normal" fill="#475569" text-anchor="middle">可编程 tsu_dat</text>
+  <text x="855.0" y="181.25" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="9.2" font-weight="normal" fill="#475569" text-anchor="middle">时钟延展+32b看门狗</text>
+  <text x="855.0" y="194.45" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="9.2" font-weight="normal" fill="#475569" text-anchor="middle">377 LUT · 185MHz</text>
+  <line x1="855" y1="226" x2="855" y2="212" stroke="#2563eb" stroke-width="1.6" marker-end="url(#arr-blue)"/>
+  <rect x="224" y="246" width="698" height="46" rx="6" fill="#fffbeb" stroke="#fcd34d" stroke-width="1.3"/>
+  <text x="573" y="264" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="10.5" font-weight="700" fill="#d97706" text-anchor="middle">全系共享公共内核：apb_reg_if.v（0等待统一寄存器映射 + 原子 RW1C EVT_STAT[8:0]）  +  sync_fifo.v（寄存输出 FWFT FIFO）</text>
+  <text x="573" y="281" font-family="'Consolas', 'JetBrains Mono', 'Courier New', monospace" font-size="9.5" font-weight="normal" fill="#0f172a" text-anchor="middle">0x00 IP_ID | 0x04 CTRL | 0x08 CFG | 0x0C STATUS | 0x10 EVT_STAT | 0x14 IRQ_EN | 0x18 IRQ_STAT | 0x20/24 TX/RX | 0x28 TIMEOUT</text>
+  <rect x="22" y="320" width="916" height="144" rx="8" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="38" y="342" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="12" font-weight="700" fill="#dc2626" text-anchor="start">2. `SERIAL_SAFE_FSM 抗单粒子翻转（SEU）安全状态机机制（306/306 门级网表注入通过）</text>
+  <rect x="40" y="362" width="200" height="82" rx="7" fill="#f0fdf4" stroke="#15803d" stroke-width="1.5"/>
+  <text x="140.0" y="386.5" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="11.5" font-weight="600" fill="#15803d" text-anchor="middle">正常合法状态集合</text>
+  <text x="140.0" y="402.5" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="9.5" font-weight="normal" fill="#475569" text-anchor="middle">汉明距离-2 独热码锁定</text>
+  <text x="140.0" y="416.0" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="9.5" font-weight="normal" fill="#475569" text-anchor="middle">（禁止综合器重编码）</text>
+  <text x="140.0" y="429.5" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="9.5" font-weight="normal" fill="#475569" text-anchor="middle">例：0001 → 0010 → 0100</text>
+  <line x1="240" y1="403" x2="300" y2="403" stroke="#dc2626" stroke-width="2" stroke-dasharray="5,3" marker-end="url(#arr-rose)"/>
+  <text x="270" y="394" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="10" font-weight="700" fill="#dc2626" text-anchor="middle">SEU 翻转</text>
+  <rect x="302" y="362" width="188" height="82" rx="7" fill="#fef2f2" stroke="#dc2626" stroke-width="1.5"/>
+  <text x="396.0" y="386.5" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="11.5" font-weight="600" fill="#dc2626" text-anchor="middle">非法状态（0-hot/2-hot）</text>
+  <text x="396.0" y="402.5" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="9.5" font-weight="normal" fill="#475569" text-anchor="middle">任一比特受辐射翻转</text>
+  <text x="396.0" y="416.0" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="9.5" font-weight="normal" fill="#475569" text-anchor="middle">脱离合法独热集合</text>
+  <text x="396.0" y="429.5" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="9.5" font-weight="normal" fill="#475569" text-anchor="middle">如 0000 或 0110</text>
+  <line x1="490" y1="403" x2="550" y2="403" stroke="#0f172a" stroke-width="2" marker-end="url(#arr)"/>
+  <text x="520" y="394" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="10" font-weight="700" fill="#0f172a" text-anchor="middle">1 拍检测</text>
+  <rect x="552" y="362" width="368" height="82" rx="7" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="736.0" y="386.5" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="11.5" font-weight="600" fill="#2563eb" text-anchor="middle">确定性单拍恢复 + 故障上报</text>
+  <text x="736.0" y="402.5" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="9.5" font-weight="normal" fill="#475569" text-anchor="middle">• 次拍强制回到 ST_IDLE，立即释放总线输出 (开漏/CS/TX)</text>
+  <text x="736.0" y="416.0" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="9.5" font-weight="normal" fill="#475569" text-anchor="middle">• 即使 CTRL.en=0 也锁存 EVT_STAT[8] (fsm_err) 并报中断</text>
+  <text x="736.0" y="429.5" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="9.5" font-weight="normal" fill="#475569" text-anchor="middle">• 子系统开启仅增 ~109 LUT，OOC 主频达 141.9 MHz</text>
+</svg>

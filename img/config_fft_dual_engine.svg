@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="450" viewBox="0 0 960 450" role="img">
+  <title>Config_fft_ip v2 Dual-Engine AXI4-Stream Architecture</title>
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#0f172a"/></marker>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#2563eb"/></marker>
+    <marker id="arr-teal" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#0d9488"/></marker>
+    <marker id="arr-amber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#d97706"/></marker>
+    <marker id="arr-rose" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#dc2626"/></marker>
+    <marker id="arr-violet" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#7c3aed"/></marker>
+    <marker id="arr-muted" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#475569"/></marker>
+  </defs>
+  <rect x="0.5" y="0.5" width="959" height="449" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="24" y="32" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="16" font-weight="700" fill="#0f172a" text-anchor="start">Config_fft_ip (v2) 双引擎架构与零组合穿透反压流控</text>
+  <text x="24" y="51" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="12" font-weight="normal" fill="#475569" text-anchor="start">fft_axis_top 编译期按 P_LOG2 静态例化 Radix-2² SDF (P=1) 或混合基 DIF SSR MDC (P=2/4/8)</text>
+  <line x1="20" y1="62" x2="940" y2="62" stroke="#e2e8f0" stroke-width="1.2"/>
+  <rect x="88" y="74" width="784" height="356" rx="10" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.6" stroke-dasharray="6,4"/>
+  <text x="104" y="96" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="12" font-weight="700" fill="#0f172a" text-anchor="start">fft_axis_top  (AMBA 8-bit 字节对齐 AXI4-Stream 顶层 · 同步复位 aresetn)</text>
+  <text x="14" y="214" font-family="'Consolas', 'JetBrains Mono', 'Courier New', monospace" font-size="10.5" font-weight="600" fill="#2563eb" text-anchor="start">s_axis_tdata</text>
+  <text x="14" y="232" font-family="'Consolas', 'JetBrains Mono', 'Courier New', monospace" font-size="10" font-weight="normal" fill="#475569" text-anchor="start">tvalid/tlast</text>
+  <text x="14" y="248" font-family="'Consolas', 'JetBrains Mono', 'Courier New', monospace" font-size="10" font-weight="normal" fill="#475569" text-anchor="start">tuser(F/I)</text>
+  <line x1="74" y1="224" x2="108" y2="224" stroke="#2563eb" stroke-width="2" marker-end="url(#arr-blue)"/>
+  <rect x="110" y="178" width="126" height="94" rx="7" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="173.0" y="201.0" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="12" font-weight="600" fill="#2563eb" text-anchor="middle">2 级输入</text>
+  <text x="173.0" y="217.0" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="10" font-weight="normal" fill="#475569" text-anchor="middle">Skid Buffer</text>
+  <text x="173.0" y="231.0" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="10" font-weight="normal" fill="#475569" text-anchor="middle">s_ready_q 寄存</text>
+  <text x="173.0" y="245.0" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="10" font-weight="normal" fill="#475569" text-anchor="middle">0 组合穿透</text>
+  <text x="173.0" y="259.0" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="10" font-weight="normal" fill="#475569" text-anchor="middle">err_tlast 诊断</text>
+  <line x1="236" y1="206" x2="276" y2="162" stroke="#0f172a" stroke-width="1.8" marker-end="url(#arr)"/>
+  <line x1="236" y1="244" x2="276" y2="290" stroke="#0f172a" stroke-width="1.8" marker-end="url(#arr)"/>
+  <rect x="278" y="110" width="396" height="112" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.6"/>
+  <text x="292" y="130" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="11.5" font-weight="700" fill="#0d9488" text-anchor="start">引擎 A：P = 1 (P_LOG2 == 0)  fft_r22sdf_core  [Radix-2² SDF]</text>
+  <rect x="292" y="142" width="114" height="64" rx="7" fill="#fff" stroke="#5eead4" stroke-width="1.5"/>
+  <text x="349.0" y="157.25" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="11" font-weight="600" fill="#0f172a" text-anchor="middle">BF2I / BF2II</text>
+  <text x="349.0" y="173.25" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="9.5" font-weight="normal" fill="#475569" text-anchor="middle">LUTRAM(1拍) /</text>
+  <text x="349.0" y="186.75" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="9.5" font-weight="normal" fill="#475569" text-anchor="middle">BRAM DO_REG(2拍)</text>
+  <text x="349.0" y="200.25" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="9.5" font-weight="normal" fill="#475569" text-anchor="middle">任意帧间隔</text>
+  <rect x="420" y="142" width="114" height="64" rx="7" fill="#fff" stroke="#5eead4" stroke-width="1.5"/>
+  <text x="477.0" y="157.25" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="11" font-weight="600" fill="#0f172a" text-anchor="middle">0-DSP W4 / W8</text>
+  <text x="477.0" y="173.25" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="9.5" font-weight="normal" fill="#475569" text-anchor="middle">象限交换 +</text>
+  <text x="477.0" y="186.75" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="9.5" font-weight="normal" fill="#475569" text-anchor="middle">平衡 CSD W8</text>
+  <text x="477.0" y="200.25" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="9.5" font-weight="normal" fill="#475569" text-anchor="middle">(5拍 0 DSP)</text>
+  <rect x="548" y="142" width="114" height="64" rx="7" fill="#fff" stroke="#5eead4" stroke-width="1.5"/>
+  <text x="605.0" y="157.25" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="11" font-weight="600" fill="#0f172a" text-anchor="middle">3-Mult DSP48</text>
+  <text x="605.0" y="173.25" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="9.5" font-weight="normal" fill="#475569" text-anchor="middle">fft_cmult (8拍)</text>
+  <text x="605.0" y="186.75" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="9.5" font-weight="normal" fill="#475569" text-anchor="middle">512项 1/4波 ROM</text>
+  <text x="605.0" y="200.25" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="9.5" font-weight="normal" fill="#475569" text-anchor="middle">收敛舍入</text>
+  <line x1="406" y1="174" x2="418" y2="174" stroke="#0d9488" stroke-width="1.5" marker-end="url(#arr-teal)"/>
+  <line x1="534" y1="174" x2="546" y2="174" stroke="#0d9488" stroke-width="1.5" marker-end="url(#arr-teal)"/>
+  <rect x="278" y="236" width="396" height="118" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.6"/>
+  <text x="292" y="256" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="11.5" font-weight="700" fill="#7c3aed" text-anchor="start">引擎 B：P = 2/4/8 (P_LOG2 ≥ 1)  fft_ssr_core  [混合基 DIF SSR MDC]</text>
+  <rect x="292" y="268" width="118" height="70" rx="7" fill="#fff" stroke="#c4b5fd" stroke-width="1.5"/>
+  <text x="351.0" y="286.25" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="11" font-weight="600" fill="#0f172a" text-anchor="middle">fft_stage × S</text>
+  <text x="351.0" y="302.25" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="9.5" font-weight="normal" fill="#475569" text-anchor="middle">内联 AAGU + RCS</text>
+  <text x="351.0" y="315.75" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="9.5" font-weight="normal" fill="#475569" text-anchor="middle">SP READ_FIRST RAM</text>
+  <text x="351.0" y="329.25" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="9.5" font-weight="normal" fill="#475569" text-anchor="middle">R=1/2/3 蝶形</text>
+  <rect x="424" y="268" width="112" height="70" rx="7" fill="#fff" stroke="#c4b5fd" stroke-width="1.5"/>
+  <text x="480.0" y="286.25" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="11" font-weight="600" fill="#0f172a" text-anchor="middle">fft_twiddle</text>
+  <text x="480.0" y="302.25" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="9.5" font-weight="normal" fill="#475569" text-anchor="middle">共享双口 ROM 池</text>
+  <text x="480.0" y="315.75" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="9.5" font-weight="normal" fill="#475569" text-anchor="middle">0-DSP W4/W8</text>
+  <text x="480.0" y="329.25" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="9.5" font-weight="normal" fill="#475569" text-anchor="middle">8拍 DSP48 旋转</text>
+  <rect x="550" y="268" width="112" height="70" rx="7" fill="#fff" stroke="#c4b5fd" stroke-width="1.5"/>
+  <text x="606.0" y="286.25" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="11" font-weight="600" fill="#0f172a" text-anchor="middle">fft_reorder</text>
+  <text x="606.0" y="302.25" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="9.5" font-weight="normal" fill="#475569" text-anchor="middle">可选乒乓 BRAM</text>
+  <text x="606.0" y="315.75" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="9.5" font-weight="normal" fill="#475569" text-anchor="middle">OUT_REORDER=1</text>
+  <text x="606.0" y="329.25" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="9.5" font-weight="normal" fill="#475569" text-anchor="middle">自然序重排</text>
+  <line x1="410" y1="303" x2="422" y2="303" stroke="#7c3aed" stroke-width="1.5" marker-end="url(#arr-violet)"/>
+  <line x1="536" y1="303" x2="548" y2="303" stroke="#7c3aed" stroke-width="1.5" marker-end="url(#arr-violet)"/>
+  <line x1="674" y1="166" x2="714" y2="208" stroke="#0f172a" stroke-width="1.8" marker-end="url(#arr)"/>
+  <line x1="674" y1="294" x2="714" y2="246" stroke="#0f172a" stroke-width="1.8" marker-end="url(#arr)"/>
+  <rect x="716" y="174" width="140" height="102" rx="7" fill="#fffbeb" stroke="#d97706" stroke-width="1.5"/>
+  <text x="786.0" y="201.0" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="12" font-weight="600" fill="#d97706" text-anchor="middle">16 深度 FWFT</text>
+  <text x="786.0" y="217.0" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="10" font-weight="normal" fill="#475569" text-anchor="middle">弹性输出 FIFO</text>
+  <text x="786.0" y="231.0" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="10" font-weight="normal" fill="#475569" text-anchor="middle">m_tvalid 严格保持</text>
+  <text x="786.0" y="245.0" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="10" font-weight="normal" fill="#475569" text-anchor="middle">fifo_cnt ≥ 10</text>
+  <text x="786.0" y="259.0" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="10" font-weight="normal" fill="#475569" text-anchor="middle">拉高 prog_full_q</text>
+  <line x1="856" y1="224" x2="892" y2="224" stroke="#d97706" stroke-width="2" marker-end="url(#arr-amber)"/>
+  <text x="896" y="214" font-family="'Consolas', 'JetBrains Mono', 'Courier New', monospace" font-size="10.5" font-weight="700" fill="#d97706" text-anchor="start">m_axis</text>
+  <text x="896" y="232" font-family="'Consolas', 'JetBrains Mono', 'Courier New', monospace" font-size="10" font-weight="normal" fill="#475569" text-anchor="start">tdata/last</text>
+  <text x="896" y="248" font-family="'Consolas', 'JetBrains Mono', 'Courier New', monospace" font-size="10" font-weight="normal" fill="#dc2626" text-anchor="start">tready</text>
+  <path d="M 786 276 L 786 392 L 172 392 L 172 274" fill="none" stroke="#dc2626" stroke-width="2.0" stroke-dasharray="6,3" marker-end="url(#arr-rose)"/>
+  <line x1="476" y1="392" x2="476" y2="356" stroke="#dc2626" stroke-width="1.8" stroke-dasharray="6,3" marker-end="url(#arr-rose)"/>
+  <rect x="310" y="376" width="344" height="30" rx="5" fill="#fef2f2" stroke="#dc2626" stroke-width="1.3"/>
+  <text x="482" y="395" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="10.5" font-weight="700" fill="#dc2626" text-anchor="middle">寄存同步反压：prog_full_q → 次拍停顿 core_ce_q (预留 6 拍余量)</text>
+</svg>

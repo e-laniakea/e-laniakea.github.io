@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="460" viewBox="0 0 960 460" role="img">
+  <title>Config_ip_fifo Dual-Clock Gray CDC, Reset Bridge, and FWFT/AXI Read Architecture</title>
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#0f172a"/></marker>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#2563eb"/></marker>
+    <marker id="arr-teal" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#0d9488"/></marker>
+    <marker id="arr-amber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#d97706"/></marker>
+    <marker id="arr-rose" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#dc2626"/></marker>
+    <marker id="arr-violet" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#7c3aed"/></marker>
+    <marker id="arr-muted" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#475569"/></marker>
+  </defs>
+  <rect x="0.5" y="0.5" width="959" height="459" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="24" y="32" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="16" font-weight="700" fill="#0f172a" text-anchor="start">Config_ip_fifo 异步格雷码 CDC、双域同步复位桥与三模式读出通路</text>
+  <text x="24" y="51" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="12" font-weight="normal" fill="#475569" text-anchor="start">支持 Standard (1拍) / FWFT (0拍, 2预取槽) / AXI4-Stream，以及双向 1:2 / 1:4 / 1:8 非对称位宽变换</text>
+  <line x1="20" y1="62" x2="940" y2="62" stroke="#e2e8f0" stroke-width="1.2"/>
+  <rect x="22" y="74" width="280" height="366" rx="8" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.5"/>
+  <text x="36" y="96" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="12" font-weight="700" fill="#2563eb" text-anchor="start">写时钟域 (wclk / s_axis_aclk)</text>
+  <rect x="38" y="110" width="248" height="72" rx="7" fill="#fff" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="162.0" y="129.5" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="11.5" font-weight="600" fill="#0f172a" text-anchor="middle">写控制器 + 窄→宽拼装</text>
+  <text x="162.0" y="145.5" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="9.5" font-weight="normal" fill="#475569" text-anchor="middle">wr_en / din (WRITE_WIDTH)</text>
+  <text x="162.0" y="159.0" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="9.5" font-weight="normal" fill="#475569" text-anchor="middle">组地址 wbin + 格雷码 wgray</text>
+  <text x="162.0" y="172.5" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="9.5" font-weight="normal" fill="#475569" text-anchor="middle">仅写满完整 Group 才推进指针</text>
+  <rect x="38" y="202" width="248" height="66" rx="7" fill="#fff" stroke="#93c5fd" stroke-width="1.5"/>
+  <text x="162.0" y="225.25" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="11.5" font-weight="600" fill="#0f172a" text-anchor="middle">满标志 &amp; 写侧状态</text>
+  <text x="162.0" y="241.25" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="9.5" font-weight="normal" fill="#475569" text-anchor="middle">高两位取反比对 rgray_sync → full</text>
+  <text x="162.0" y="254.75" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="9.5" font-weight="normal" fill="#475569" text-anchor="middle">HIGH_PERFORMANCE=1: 计数/prog 打1拍</text>
+  <rect x="38" y="290" width="248" height="134" rx="7" fill="#fef2f2" stroke="#fca5a5" stroke-width="1.5"/>
+  <text x="162.0" y="327.0" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="11.5" font-weight="600" fill="#dc2626" text-anchor="middle">写侧复位桥 (fifo_rst_sync)</text>
+  <text x="162.0" y="343.0" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="9.5" font-weight="normal" fill="#475569" text-anchor="middle">1. 脉冲捕获器捕获亚周期低脉冲</text>
+  <text x="162.0" y="356.5" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="9.5" font-weight="normal" fill="#475569" text-anchor="middle">2. 纯同步 ASYNC_REG 释放 (无异步CLR)</text>
+  <text x="162.0" y="370.0" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="9.5" font-weight="normal" fill="#475569" text-anchor="middle">3. 等待对端清零格雷指针后再释放</text>
+  <text x="162.0" y="383.5" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="9.5" font-weight="normal" fill="#475569" text-anchor="middle">   → 消除 RDC &amp; Vivado REQP-1839</text>
+  <text x="162.0" y="397.0" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="9.5" font-weight="normal" fill="#475569" text-anchor="middle">   → 复位期强置 full=1, wr_rst_busy=1</text>
+  <line x1="480" y1="72" x2="480" y2="444" stroke="#dc2626" stroke-width="1.6" stroke-dasharray="6,4"/>
+  <text x="480" y="88" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="10.5" font-weight="700" fill="#dc2626" text-anchor="middle">CDC 边界</text>
+  <rect x="336" y="108" width="288" height="78" rx="7" fill="#fffbeb" stroke="#d97706" stroke-width="1.5"/>
+  <text x="480.0" y="130.0" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="12" font-weight="600" fill="#d97706" text-anchor="middle">分体双口存储阵列 (fifo_mem)</text>
+  <text x="480.0" y="146.0" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="10" font-weight="normal" fill="#475569" text-anchor="middle">BRAM (≥4096b AUTO) / LUTRAM</text>
+  <text x="480.0" y="160.0" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="10" font-weight="normal" fill="#475569" text-anchor="middle">无复位寄存器，确保原生 RAM 推断</text>
+  <text x="480.0" y="174.0" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="10" font-weight="normal" fill="#475569" text-anchor="middle">支持 1:1 / 1:2 / 1:4 / 1:8 位宽比</text>
+  <rect x="336" y="206" width="288" height="70" rx="7" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.5"/>
+  <text x="480.0" y="224.5" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="11.5" font-weight="600" fill="#7c3aed" text-anchor="middle">双向格雷码同步器 (fifo_cdc_sync)</text>
+  <text x="480.0" y="240.5" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="9.5" font-weight="normal" fill="#475569" text-anchor="middle">SYNC_STAGES ≥ 2 (ASYNC_REG)</text>
+  <text x="480.0" y="254.0" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="9.5" font-weight="normal" fill="#475569" text-anchor="middle">XDC: set_max_delay -datapath_only</text>
+  <text x="480.0" y="267.5" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="9.5" font-weight="normal" fill="#475569" text-anchor="middle">XDC: set_bus_skew ≤ min(Tw, Tr)</text>
+  <rect x="336" y="304" width="288" height="76" rx="7" fill="#fff" stroke="#dc2626" stroke-width="1.5"/>
+  <text x="480.0" y="325.5" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="11.5" font-weight="600" fill="#dc2626" text-anchor="middle">双域复位对端握手同步</text>
+  <text x="480.0" y="341.5" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="9.5" font-weight="normal" fill="#475569" text-anchor="middle">wrst_n / rrst_n 任一有效即同步清空</text>
+  <text x="480.0" y="355.0" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="9.5" font-weight="normal" fill="#475569" text-anchor="middle">2-FF 跨时钟确认对端指针归零</text>
+  <text x="480.0" y="368.5" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="9.5" font-weight="normal" fill="#475569" text-anchor="middle">停钟侧阻止另一侧过早退出复位</text>
+  <rect x="658" y="74" width="280" height="366" rx="8" fill="#f0fdfa" stroke="#5eead4" stroke-width="1.5"/>
+  <text x="672" y="96" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="12" font-weight="700" fill="#0d9488" text-anchor="start">读时钟域 (rclk / m_axis_aclk)</text>
+  <rect x="674" y="110" width="248" height="64" rx="7" fill="#fff" stroke="#0d9488" stroke-width="1.5"/>
+  <text x="798.0" y="132.25" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="11.5" font-weight="600" fill="#0f172a" text-anchor="middle">读控制器 + 宽→窄拆分</text>
+  <text x="798.0" y="148.25" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="9.5" font-weight="normal" fill="#475569" text-anchor="middle">rbin / rgray 比对 wgray_sync → empty</text>
+  <text x="798.0" y="161.75" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="9.5" font-weight="normal" fill="#475569" text-anchor="middle">末通道读完才释放 Group 给写侧</text>
+  <rect x="674" y="190" width="248" height="134" rx="6" fill="#fff" stroke="#0d9488" stroke-width="1.4"/>
+  <text x="798" y="208" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="11" font-weight="700" fill="#0d9488" text-anchor="middle">三种可选读出通路（互斥编译）</text>
+  <rect x="684" y="218" width="228" height="28" rx="4" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1"/>
+  <text x="798" y="236" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="10" font-weight="normal" fill="#0f172a" text-anchor="middle">Standard (FWFT=0): 1 拍寄存输出</text>
+  <rect x="684" y="252" width="228" height="28" rx="4" fill="#f0fdf4" stroke="#86efac" stroke-width="1"/>
+  <text x="798" y="270" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="10" font-weight="normal" fill="#15803d" text-anchor="middle">FWFT (FWFT=1): out+skid 2槽 (DEPTH+2)</text>
+  <rect x="684" y="286" width="228" height="28" rx="4" fill="#eff6ff" stroke="#93c5fd" stroke-width="1"/>
+  <text x="798" y="304" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="9.8" font-weight="normal" fill="#2563eb" text-anchor="middle">AXI4-S: held+M槽 (S复位不撤已呈拍)</text>
+  <rect x="674" y="340" width="248" height="84" rx="7" fill="#fff" stroke="#5eead4" stroke-width="1.5"/>
+  <text x="798.0" y="365.5" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="11.5" font-weight="600" fill="#0f172a" text-anchor="middle">读侧复位 &amp; 状态计数</text>
+  <text x="798.0" y="381.5" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="9.5" font-weight="normal" fill="#475569" text-anchor="middle">rd_data_count 计入 FWFT/AXI 预取槽</text>
+  <text x="798.0" y="395.0" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="9.5" font-weight="normal" fill="#475569" text-anchor="middle">HIGH_PERFORMANCE=1 提升至 206~246MHz</text>
+  <text x="798.0" y="408.5" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="9.5" font-weight="normal" fill="#475569" text-anchor="middle">full/empty/valid 零额外延迟</text>
+  <line x1="286" y1="146" x2="334" y2="146" stroke="#2563eb" stroke-width="1.8" marker-end="url(#arr-blue)"/>
+  <line x1="624" y1="146" x2="672" y2="146" stroke="#0d9488" stroke-width="1.8" marker-end="url(#arr-teal)"/>
+  <line x1="286" y1="228" x2="334" y2="228" stroke="#7c3aed" stroke-width="1.6" marker-end="url(#arr-violet)"/>
+  <line x1="334" y1="252" x2="286" y2="252" stroke="#7c3aed" stroke-width="1.6" marker-end="url(#arr-violet)"/>
+  <line x1="624" y1="228" x2="672" y2="228" stroke="#7c3aed" stroke-width="1.6" marker-end="url(#arr-violet)"/>
+  <line x1="672" y1="252" x2="624" y2="252" stroke="#7c3aed" stroke-width="1.6" marker-end="url(#arr-violet)"/>
+  <line x1="286" y1="342" x2="334" y2="342" stroke="#dc2626" stroke-width="1.5" marker-end="url(#arr-rose)" marker-start="url(#arr-rose)"/>
+  <line x1="624" y1="342" x2="672" y2="342" stroke="#dc2626" stroke-width="1.5" marker-end="url(#arr-rose)" marker-start="url(#arr-rose)"/>
+</svg>

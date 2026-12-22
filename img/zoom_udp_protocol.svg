@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="320" viewBox="0 0 960 320" role="img">
+  <title>RealTime_zoom_ov5640 UDP Video and Affine Control Packet Formats</title>
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#0f172a"/></marker>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#2563eb"/></marker>
+    <marker id="arr-teal" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#0d9488"/></marker>
+    <marker id="arr-amber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#d97706"/></marker>
+    <marker id="arr-rose" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#dc2626"/></marker>
+    <marker id="arr-violet" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#7c3aed"/></marker>
+    <marker id="arr-muted" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#475569"/></marker>
+  </defs>
+  <rect x="0.5" y="0.5" width="959" height="319" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="24" y="32" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="16" font-weight="700" fill="#0f172a" text-anchor="start">UDP 视频分片包（ZRGB/Z565）与 28 字节仿射控制包（AF）格式</text>
+  <text x="24" y="51" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="12" font-weight="normal" fill="#475569" text-anchor="start">UDP 端口 1234，大端字节序（Big-Endian）；单包有效像素载荷 ≤ 1440 字节以避免 IP 分片</text>
+  <line x1="20" y1="62" x2="940" y2="62" stroke="#e2e8f0" stroke-width="1.2"/>
+  <text x="28" y="92" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="12" font-weight="700" fill="#2563eb" text-anchor="start">1. 视频分片包（FPGA → PC）：16 字节包头 + ≤1440 字节像素载荷</text>
+  <rect x="28" y="106" width="128" height="64" rx="5" fill="#eff6ff" stroke="#2563eb" stroke-width="1.4"/>
+  <text x="92.0" y="124" font-family="'Consolas', 'JetBrains Mono', 'Courier New', monospace" font-size="11" font-weight="700" fill="#2563eb" text-anchor="middle">magic</text>
+  <text x="92.0" y="141" font-family="'Consolas', 'JetBrains Mono', 'Courier New', monospace" font-size="10" font-weight="normal" fill="#0f172a" text-anchor="middle">4 B [0..3]</text>
+  <text x="92.0" y="158" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="9.5" font-weight="normal" fill="#475569" text-anchor="middle">ZRGB / Z565</text>
+  <rect x="157" y="106" width="132" height="64" rx="5" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.4"/>
+  <text x="223.0" y="124" font-family="'Consolas', 'JetBrains Mono', 'Courier New', monospace" font-size="11" font-weight="700" fill="#0d9488" text-anchor="middle">frame_id</text>
+  <text x="223.0" y="141" font-family="'Consolas', 'JetBrains Mono', 'Courier New', monospace" font-size="10" font-weight="normal" fill="#0f172a" text-anchor="middle">4 B [4..7]</text>
+  <text x="223.0" y="158" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="9.5" font-weight="normal" fill="#475569" text-anchor="middle">32b 递增帧号</text>
+  <rect x="290" y="106" width="92" height="64" rx="5" fill="#f1f5f9" stroke="#0f172a" stroke-width="1.4"/>
+  <text x="336.0" y="124" font-family="'Consolas', 'JetBrains Mono', 'Courier New', monospace" font-size="11" font-weight="700" fill="#0f172a" text-anchor="middle">width</text>
+  <text x="336.0" y="141" font-family="'Consolas', 'JetBrains Mono', 'Courier New', monospace" font-size="10" font-weight="normal" fill="#0f172a" text-anchor="middle">2 B [8..9]</text>
+  <text x="336.0" y="158" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="9.5" font-weight="normal" fill="#475569" text-anchor="middle">输出宽</text>
+  <rect x="383" y="106" width="92" height="64" rx="5" fill="#f1f5f9" stroke="#0f172a" stroke-width="1.4"/>
+  <text x="429.0" y="124" font-family="'Consolas', 'JetBrains Mono', 'Courier New', monospace" font-size="11" font-weight="700" fill="#0f172a" text-anchor="middle">height</text>
+  <text x="429.0" y="141" font-family="'Consolas', 'JetBrains Mono', 'Courier New', monospace" font-size="10" font-weight="normal" fill="#0f172a" text-anchor="middle">2 B [10..11]</text>
+  <text x="429.0" y="158" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="9.5" font-weight="normal" fill="#475569" text-anchor="middle">输出高</text>
+  <rect x="476" y="106" width="112" height="64" rx="5" fill="#fffbeb" stroke="#d97706" stroke-width="1.4"/>
+  <text x="532.0" y="124" font-family="'Consolas', 'JetBrains Mono', 'Courier New', monospace" font-size="11" font-weight="700" fill="#d97706" text-anchor="middle">packet_id</text>
+  <text x="532.0" y="141" font-family="'Consolas', 'JetBrains Mono', 'Courier New', monospace" font-size="10" font-weight="normal" fill="#0f172a" text-anchor="middle">2 B [12..13]</text>
+  <text x="532.0" y="158" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="9.5" font-weight="normal" fill="#475569" text-anchor="middle">分片号 0..</text>
+  <rect x="589" y="106" width="112" height="64" rx="5" fill="#fffbeb" stroke="#d97706" stroke-width="1.4"/>
+  <text x="645.0" y="124" font-family="'Consolas', 'JetBrains Mono', 'Courier New', monospace" font-size="11" font-weight="700" fill="#d97706" text-anchor="middle">chunk_bytes</text>
+  <text x="645.0" y="141" font-family="'Consolas', 'JetBrains Mono', 'Courier New', monospace" font-size="10" font-weight="normal" fill="#0f172a" text-anchor="middle">2 B [14..15]</text>
+  <text x="645.0" y="158" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="9.5" font-weight="normal" fill="#475569" text-anchor="middle">≤ 1440</text>
+  <rect x="702" y="106" width="230" height="64" rx="5" fill="#f0fdf4" stroke="#15803d" stroke-width="1.4"/>
+  <text x="817.0" y="124" font-family="'Consolas', 'JetBrains Mono', 'Courier New', monospace" font-size="11" font-weight="700" fill="#15803d" text-anchor="middle">Pixel Payload</text>
+  <text x="817.0" y="141" font-family="'Consolas', 'JetBrains Mono', 'Courier New', monospace" font-size="10" font-weight="normal" fill="#0f172a" text-anchor="middle">≤ 1440 B</text>
+  <text x="817.0" y="158" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="9.5" font-weight="normal" fill="#475569" text-anchor="middle">480 px (RGB888) / 720 px (RGB565)</text>
+  <text x="28" y="206" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="12" font-weight="700" fill="#7c3aed" text-anchor="start">2. 仿射控制包（PC → FPGA，28 字节 !2sBBHHiiiiHH）：独立或同步配置 HDMI / PC 参数</text>
+  <rect x="28" y="220" width="68" height="68" rx="5" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.4"/>
+  <text x="62.0" y="238" font-family="'Consolas', 'JetBrains Mono', 'Courier New', monospace" font-size="11" font-weight="700" fill="#7c3aed" text-anchor="middle">magic</text>
+  <text x="62.0" y="256" font-family="'Consolas', 'JetBrains Mono', 'Courier New', monospace" font-size="10" font-weight="normal" fill="#0f172a" text-anchor="middle">2 B [0..1]</text>
+  <text x="62.0" y="275" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="9.5" font-weight="normal" fill="#475569" text-anchor="middle">'AF'</text>
+  <rect x="97" y="220" width="92" height="68" rx="5" fill="#eff6ff" stroke="#2563eb" stroke-width="1.4"/>
+  <text x="143.0" y="238" font-family="'Consolas', 'JetBrains Mono', 'Courier New', monospace" font-size="11" font-weight="700" fill="#2563eb" text-anchor="middle">target</text>
+  <text x="143.0" y="256" font-family="'Consolas', 'JetBrains Mono', 'Courier New', monospace" font-size="10" font-weight="normal" fill="#0f172a" text-anchor="middle">1 B [2]</text>
+  <text x="143.0" y="275" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="9.5" font-weight="normal" fill="#475569" text-anchor="middle">b0:PC b1:HD</text>
+  <rect x="190" y="220" width="98" height="68" rx="5" fill="#eff6ff" stroke="#2563eb" stroke-width="1.4"/>
+  <text x="239.0" y="238" font-family="'Consolas', 'JetBrains Mono', 'Courier New', monospace" font-size="11" font-weight="700" fill="#2563eb" text-anchor="middle">flags</text>
+  <text x="239.0" y="256" font-family="'Consolas', 'JetBrains Mono', 'Courier New', monospace" font-size="10" font-weight="normal" fill="#0f172a" text-anchor="middle">1 B [3]</text>
+  <text x="239.0" y="275" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="9.5" font-weight="normal" fill="#475569" text-anchor="middle">0:ZRGB 1:Z565</text>
+  <rect x="289" y="220" width="122" height="68" rx="5" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.4"/>
+  <text x="350.0" y="238" font-family="'Consolas', 'JetBrains Mono', 'Courier New', monospace" font-size="11" font-weight="700" fill="#0d9488" text-anchor="middle">out_w, out_h</text>
+  <text x="350.0" y="256" font-family="'Consolas', 'JetBrains Mono', 'Courier New', monospace" font-size="10" font-weight="normal" fill="#0f172a" text-anchor="middle">4 B [4..7]</text>
+  <text x="350.0" y="275" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="9.5" font-weight="normal" fill="#475569" text-anchor="middle">2×u16 视口</text>
+  <rect x="412" y="220" width="318" height="68" rx="5" fill="#fffbeb" stroke="#d97706" stroke-width="1.4"/>
+  <text x="571.0" y="238" font-family="'Consolas', 'JetBrains Mono', 'Courier New', monospace" font-size="11" font-weight="700" fill="#d97706" text-anchor="middle">a_q, b_q, c_q, d_q</text>
+  <text x="571.0" y="256" font-family="'Consolas', 'JetBrains Mono', 'Courier New', monospace" font-size="10" font-weight="normal" fill="#0f172a" text-anchor="middle">16 B [8..23]</text>
+  <text x="571.0" y="275" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="9.5" font-weight="normal" fill="#475569" text-anchor="middle">4×i32 逆仿射矩阵 Q11.12 (scale=4096)</text>
+  <rect x="731" y="220" width="200" height="68" rx="5" fill="#fef2f2" stroke="#dc2626" stroke-width="1.4"/>
+  <text x="831.0" y="238" font-family="'Consolas', 'JetBrains Mono', 'Courier New', monospace" font-size="11" font-weight="700" fill="#dc2626" text-anchor="middle">src_cx, src_cy</text>
+  <text x="831.0" y="256" font-family="'Consolas', 'JetBrains Mono', 'Courier New', monospace" font-size="10" font-weight="normal" fill="#0f172a" text-anchor="middle">4 B [24..27]</text>
+  <text x="831.0" y="275" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="9.5" font-weight="normal" fill="#475569" text-anchor="middle">2×i16 旋转中心 Q11.4</text>
+  <text x="480" y="306" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="10.5" font-weight="normal" fill="#475569" text-anchor="middle">另兼容 1B 启停控制 ('1'/'0') 与 6B 传统缩放包 ('SZ' + W + H)，参数切换在帧边界生效无撕裂</text>
+</svg>
